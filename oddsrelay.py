@@ -14,6 +14,7 @@ import requests
 BASE_URL = "https://api.oddsrelay.io"
 MARKET_ALIASES = {
     "h2h": "1X2",
+    "h2h_3way": "1X2",
     "over_under": "OU_2.5",
     "btts": "BTTS",
     "both_teams_to_score": "BTTS",
