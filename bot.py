@@ -1,5 +1,6 @@
 """BEN'S AI decision loop. Provider normalization is explicit; no bet placement."""
 from datetime import datetime, timezone
+import math
 from config import Config
 from model import fair_market_probabilities, expected_value
 from risk import kelly_stake, daily_stop_triggered, apply_gatekeeper
@@ -17,16 +18,27 @@ def analyse_fixture(fixture: dict, odds_rows: list[dict], cfg: Config, store: St
     missing = [k for k in required if fixture.get(k) is None]
     if missing:
         raise ValueError(f"Fixture missing real model inputs: {missing}")
-    probs = fair_market_probabilities(float(fixture["home_xg"]), float(fixture["away_xg"]))
+    home_xg, away_xg = float(fixture["home_xg"]), float(fixture["away_xg"])
+    if not (math.isfinite(home_xg) and math.isfinite(away_xg)) or home_xg < 0 or away_xg < 0:
+        raise ValueError("Expected goals must be finite, non-negative numbers")
+    probs = fair_market_probabilities(home_xg, away_xg)
     now = datetime.now(timezone.utc).isoformat()
     candidates = []
     stop_hit = daily_stop_triggered(daily_realized_pnl, cfg.bankroll, cfg.daily_stop_loss_fraction)
+    allowed_markets = set(cfg.markets)
     for quote in odds_rows:
         market, selection, price = quote.get("market"), quote.get("selection"), quote.get("odds")
+        if market not in allowed_markets:
+            continue
         key = SELECTION_KEYS.get((market, selection))
         if key is None or price is None:
             continue
-        price = float(price)
+        try:
+            price = float(price)
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(price) or price <= 1.0:
+            continue
         store.snapshot(str(fixture["id"]), market, selection, price, now)
         probability = probs[key]
         ev = expected_value(probability, price)
