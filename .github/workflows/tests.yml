@@ -1,4 +1,4 @@
-name: BEN'S AI tests
+name: JAMINBI tests
 on:
   push:
     branches: [main]
