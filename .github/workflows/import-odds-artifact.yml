@@ -46,11 +46,16 @@ jobs:
 
           events = payload["data"]
           excluded_terms = ("srl", "simulated", "simulation", "virtual")
+          # Exclude Uganda domestic competitions, but retain Uganda-region bookmakers.
+          excluded_uganda_terms = ("uganda", "ugandan")
           kept = []
           removed = 0
           for event in events:
               label = " ".join(str(event.get(k, "")) for k in ("sport_key", "sport_title")).casefold()
               if any(term in label for term in excluded_terms):
+                  removed += 1
+                  continue
+              if any(term in label for term in excluded_uganda_terms):
                   removed += 1
                   continue
               kept.append(event)
@@ -65,7 +70,10 @@ jobs:
           destination = Path("oddsrelay/international_soccer_odds.json")
           destination.parent.mkdir(parents=True, exist_ok=True)
           destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
-          print(f"Validated {len(kept)} non-simulated events; removed {removed} simulated events.")
+          assert len(kept) > 0
+          assert all(not any(term in " ".join(str(event.get(k, "")) for k in ("sport_key", "sport_title")).casefold() for term in excluded_terms + excluded_uganda_terms) for event in kept)
+          print(f"Validated {len(kept)} eligible events; removed {removed} excluded events.")
+          print("Uganda domestic competitions excluded; Uganda bookmaker region remains allowed.")
           print("This imports the existing artifact; it makes no OddsRelay API request.")
           PY
 
