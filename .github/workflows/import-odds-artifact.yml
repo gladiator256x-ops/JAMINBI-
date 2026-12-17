@@ -1,0 +1,83 @@
+name: JAMINBI import verified OddsRelay artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Successful OddsRelay fetch workflow run ID"
+        required: true
+        default: "50184331216"
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  import-odds:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download the successful one-page odds artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: jaminbi-international-soccer-odds-one-page
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.run_id }}
+          path: incoming-odds
+
+      - name: Validate and remove simulated competitions
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          source = Path("incoming-odds/international_soccer_odds.json")
+          if not source.is_file():
+              raise SystemExit("Odds artifact is missing the expected JSON file.")
+          payload = json.loads(source.read_text(encoding="utf-8"))
+          if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+              raise SystemExit("Odds artifact has an unexpected structure.")
+
+          events = payload["data"]
+          excluded_terms = ("srl", "simulated", "simulation", "virtual")
+          kept = []
+          removed = 0
+          for event in events:
+              label = " ".join(str(event.get(k, "")) for k in ("sport_key", "sport_title")).casefold()
+              if any(term in label for term in excluded_terms):
+                  removed += 1
+                  continue
+              kept.append(event)
+
+          if not kept:
+              raise SystemExit("No eligible non-simulated events remain; refusing to publish an empty cache.")
+          payload["data"] = kept
+          payload.setdefault("meta", {})["imported_from_run"] = "${{ inputs.run_id }}"
+          payload["meta"]["simulated_events_removed"] = removed
+          payload["meta"]["imported_event_count"] = len(kept)
+
+          destination = Path("oddsrelay/international_soccer_odds.json")
+          destination.parent.mkdir(parents=True, exist_ok=True)
+          destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          print(f"Validated {len(kept)} non-simulated events; removed {removed} simulated events.")
+          print("This imports the existing artifact; it makes no OddsRelay API request.")
+          PY
+
+      - name: Commit odds cache to main
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add oddsrelay/international_soccer_odds.json
+          if git diff --cached --quiet; then
+            echo "Odds cache is unchanged; no commit needed."
+            exit 0
+          fi
+          git commit -m "Import verified one-page OddsRelay cache"
+          git push origin HEAD:main
