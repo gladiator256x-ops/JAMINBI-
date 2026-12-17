@@ -25,13 +25,13 @@ jobs:
               print(f"HTTP status: {response.status}")
               payload = json.loads(response.read().decode("utf-8"))
 
-          print("Top-level fields:", sorted(payload.keys()))
-          markets = payload.get("markets", {})
-          print("Market coverage:")
-          print(json.dumps(markets, indent=2, ensure_ascii=False))
-          for key in ("providers", "bookmakers", "sports", "region"):
-              if key in payload:
-                  print(f"{key}:")
-                  print(json.dumps(payload[key], indent=2, ensure_ascii=False))
+          print("Region:", payload.get("region"))
+          print("Products:")
+          print(json.dumps(payload.get("products"), indent=2, ensure_ascii=False))
+          raw = payload.get("markets", {}).get("raw", [])
+          print("Relevant soccer market keys:")
+          wanted = {"h2h", "h2h_3way", "over_under", "btts", "double_chance", "asian_handicap", "correct_score"}
+          print(json.dumps(sorted(set(raw).intersection(wanted)), indent=2))
+          print("Total raw market keys:", len(raw))
           print("Coverage-only check complete. No odds endpoint was called.")
           PY
