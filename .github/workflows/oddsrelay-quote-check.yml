@@ -1,0 +1,71 @@
+name: JAMINBI OddsRelay quote-only check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quote-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required secret
+        env:
+          ODDSRELAY_KEY: ${{ secrets.ODDSRELAY_KEY }}
+        run: |
+          if [ -z "$ODDSRELAY_KEY" ]; then
+            echo "::error::Repository secret ODDSRELAY_KEY is missing. Add it in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Request Uganda soccer quote only (no odds fetch)
+        env:
+          ODDSRELAY_KEY: ${{ secrets.ODDSRELAY_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, re, urllib.parse, urllib.request, urllib.error
+          params = urllib.parse.urlencode({
+              "region": "ug",
+              "sports": "soccer",
+              "quote": "true",
+              "markets": "h2h,over_under,btts",
+          })
+          req = urllib.request.Request(
+              "https://api.oddsrelay.io/v2/odds/raw?" + params,
+              headers={
+                  "Accept": "application/json",
+                  "Accept-Encoding": "gzip",
+                  "Authorization": "Bearer " + os.environ["ODDSRELAY_KEY"],
+              },
+              method="GET",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=25) as response:
+                  payload = json.loads(response.read().decode("utf-8"))
+                  print("HTTP status:", response.status)
+          except urllib.error.HTTPError as exc:
+              print("OddsRelay HTTP error:", exc.code)
+              print(exc.read(500).decode("utf-8", "replace"))
+              raise SystemExit(1)
+          except Exception as exc:
+              print("Quote request failed:", type(exc).__name__, str(exc)[:250])
+              raise SystemExit(1)
+
+          print("Top-level response fields:", ", ".join(sorted(payload.keys())) if isinstance(payload, dict) else type(payload).__name__)
+          terms = re.compile(r"cost|token|balance|remaining|quote|market|price|credit", re.I)
+          def walk(obj, prefix=""):
+              if isinstance(obj, dict):
+                  for key, value in obj.items():
+                      path = f"{prefix}.{key}" if prefix else key
+                      if terms.search(key):
+                          print(path + ":", json.dumps(value, ensure_ascii=False)[:1200])
+                      elif isinstance(value, (dict, list)):
+                          walk(value, path)
+              elif isinstance(obj, list):
+                  for i, value in enumerate(obj[:20]):
+                      if isinstance(value, (dict, list)):
+                          walk(value, f"{prefix}[{i}]")
+          walk(payload)
+          print("Quote-only request complete. No raw odds data was requested.")
+          PY
