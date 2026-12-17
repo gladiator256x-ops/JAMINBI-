@@ -10,6 +10,7 @@ class Config:
     oddsrelay_key: str = os.getenv("ODDSRELAY_KEY", "")
     oddsrelay_region: str = os.getenv("ODDSRELAY_REGION", "ug").lower()
     min_ev: float = float(os.getenv("MIN_EV", "0.04"))
+    min_edge: float = float(os.getenv("MIN_EDGE", "0.05"))
     max_bets: int = int(os.getenv("MAX_BETS", "3"))
     bankroll: float = float(os.getenv("BANKROLL", "1000"))
     kelly_fraction: float = float(os.getenv("KELLY_FRACTION", "0.25"))
@@ -20,6 +21,7 @@ class Config:
 
     def validate(self):
         if not 0 <= self.min_ev < 1: raise ValueError("MIN_EV must be in [0, 1)")
+        if not 0 <= self.min_edge < 1: raise ValueError("MIN_EDGE must be in [0, 1)")
         if self.max_bets < 1 or self.bankroll <= 0: raise ValueError("MAX_BETS and BANKROLL must be positive")
         if not 0 < self.kelly_fraction <= 1: raise ValueError("KELLY_FRACTION must be in (0, 1]")
         if not 0 < self.max_bet_fraction <= 0.02: raise ValueError("MAX_BET_FRACTION cannot exceed 2%")
