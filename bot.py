@@ -42,7 +42,8 @@ def analyse_fixture(fixture: dict, odds_rows: list[dict], cfg: Config, store: St
         store.snapshot(str(fixture["id"]), market, selection, price, now)
         probability = probs[key]
         ev = expected_value(probability, price)
-        if ev < cfg.min_ev:
+        edge = probability - (1.0 / price)
+        if edge < cfg.min_edge or ev < cfg.min_ev:
             continue
         stake = 0.0 if stop_hit else kelly_stake(
             probability, price, cfg.bankroll, cfg.kelly_fraction, cfg.max_bet_fraction
@@ -53,7 +54,7 @@ def analyse_fixture(fixture: dict, odds_rows: list[dict], cfg: Config, store: St
         candidates.append({
             "fixture_id": str(fixture["id"]), "market": market, "selection": selection,
             "odds": price, "implied_probability": 1.0 / price,
-            "probability": probability, "ev": ev, "stake": stake,
+            "probability": probability, "edge": edge, "ev": ev, "stake": stake,
             "flags": flags, "mode": "PAPER" if cfg.paper_mode else "NON_EXECUTING",
             "daily_stop_loss_hit": stop_hit,
         })
