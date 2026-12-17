@@ -49,7 +49,8 @@ def normalize(fixture: dict) -> dict | None:
     league = fixture.get("league") or {}
     country = league.get("country") or {}
     country_name = str(country.get("name") or league.get("country_name") or "").strip()
-    if country_name.casefold() in EXCLUDED_COMPETITION_COUNTRIES:
+    # Fail closed: do not publish fixtures whose competition country cannot be verified.
+    if not country_name or country_name.casefold() in EXCLUDED_COMPETITION_COUNTRIES:
         return None
 
     home, away = participant_names(fixture)
