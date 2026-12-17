@@ -1,0 +1,88 @@
+name: JAMINBI one-time Uganda soccer odds fetch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/oddsrelay-one-time-fetch.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-once:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Quote and enforce 419-unit ceiling, then fetch one page only
+        env:
+          ODDSRELAY_KEY: ${{ secrets.ODDSRELAY_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ODDSRELAY_KEY:-}" ]; then
+            echo "::error::ODDSRELAY_KEY repository secret is missing."
+            exit 1
+          fi
+          python - <<'PY'
+          import json, os, urllib.parse, urllib.request, urllib.error
+          base = "https://api.oddsrelay.io/v2/odds/raw"
+          common = {"region": "ug", "sports": "soccer", "markets": "h2h,over_under,btts"}
+          headers = {
+              "Accept": "application/json",
+              "Accept-Encoding": "gzip",
+              "Authorization": "Bearer " + os.environ["ODDSRELAY_KEY"],
+          }
+
+          def get(params):
+              url = base + "?" + urllib.parse.urlencode(params)
+              req = urllib.request.Request(url, headers=headers, method="GET")
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      return response.status, json.loads(response.read().decode("utf-8"))
+              except urllib.error.HTTPError as exc:
+                  print("OddsRelay HTTP error:", exc.code)
+                  print(exc.read(500).decode("utf-8", "replace"))
+                  raise SystemExit(1)
+
+          status, quote = get({**common, "quote": "true"})
+          print("Quote HTTP status:", status)
+          if not isinstance(quote, dict) or "cost" not in quote:
+              raise SystemExit("Quote response did not contain a top-level cost; refusing paid request.")
+          try:
+              cost = float(quote["cost"])
+          except (TypeError, ValueError):
+              raise SystemExit("Quote cost was not numeric; refusing paid request.")
+          print("Quoted cost:", cost)
+          ceiling = 419
+          if cost < 0 or cost > ceiling:
+              raise SystemExit(f"Quoted cost {cost} exceeds authorized ceiling {ceiling}; no odds request made.")
+
+          # Exactly one raw request: deliberately no cursor/pagination.
+          raw_status, payload = get(common)
+          print("Odds HTTP status:", raw_status)
+          if not isinstance(payload, dict):
+              raise SystemExit("Unexpected odds response format.")
+          os.makedirs("oddsrelay", exist_ok=True)
+          with open("oddsrelay/uganda_soccer_odds.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f, ensure_ascii=False, indent=2)
+          data = payload.get("data", [])
+          bookmakers, markets = set(), set()
+          for event in data if isinstance(data, list) else []:
+              for book in event.get("bookmakers", []) or []:
+                  if book.get("key"): bookmakers.add(book["key"])
+                  for market in book.get("markets", []) or []:
+                      if market.get("key"): markets.add(market["key"])
+          print("Events returned on this single page:", len(data) if isinstance(data, list) else 0)
+          print("Bookmakers represented:", ", ".join(sorted(bookmakers)) or "none")
+          print("Markets represented:", ", ".join(sorted(markets)) or "none")
+          print("Saved raw response to oddsrelay/uganda_soccer_odds.json")
+          print("No pagination or second paid odds request was made.")
+          PY
+
+      - name: Upload one-page odds response
+        uses: actions/upload-artifact@v4
+        with:
+          name: jaminbi-uganda-soccer-odds-one-page
+          path: oddsrelay/uganda_soccer_odds.json
+          if-no-files-found: error
+          retention-days: 7
