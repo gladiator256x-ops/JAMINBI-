@@ -47,7 +47,7 @@ def kickoff_label(row):
 
 st.title("⚽ JAMINBI")
 st.caption("Football data intelligence · Evidence before predictions · East Africa Time")
-st.markdown('<div class="jaminbi-note">PAPER-TRADING ONLY · No bet placement · No invented fixtures or prices</div>', unsafe_allow_html=True)
+st.markdown('<div class="jaminbi-note">VALUE OPPORTUNITY SCREENING · No bet placement · No invented fixtures or prices</div>', unsafe_allow_html=True)
 
 fixtures, load_error = load_fixtures()
 today = datetime.now(EAT).date()
@@ -86,7 +86,7 @@ else:
 
 st.divider()
 st.subheader("Popular Matches · Predictions")
-st.info("Predictions are withheld until verified team xG inputs and current bookmaker prices are available. The model is not yet independently calibrated.")
+st.info("Value opportunities will appear here only when verified team data, current bookmaker prices, and calibrated probabilities are available. Until then, the correct result is NO BET — no odds or probabilities are invented.")
 st.subheader("Match analysis")
 if fixtures:
     labels = [f"{r.get('home_team','?')} vs {r.get('away_team','?')} · {kickoff_label(r)}" for r in fixtures]
@@ -98,4 +98,4 @@ if fixtures:
 else:
     st.caption("Select a match here once the verified fixture feed is configured.")
 
-st.caption("JAMINBI is an analytical research tool, not financial advice. All outputs remain paper-only pending prospective validation.")
+st.caption("JAMINBI is an analytical research tool, not financial advice. No bet is placed by this dashboard; every opportunity must pass data-quality, value, and model-validation checks.")
