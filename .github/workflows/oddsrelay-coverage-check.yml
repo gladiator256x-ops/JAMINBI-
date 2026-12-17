@@ -1,0 +1,37 @@
+name: JAMINBI Uganda market coverage check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/oddsrelay-coverage-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect public Uganda coverage (no odds request)
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.request
+
+          url = "https://api.oddsrelay.io/v2/coverage?region=ug"
+          request = urllib.request.Request(url, headers={"Accept": "application/json"})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              print(f"HTTP status: {response.status}")
+              payload = json.loads(response.read().decode("utf-8"))
+
+          print("Top-level fields:", sorted(payload.keys()))
+          markets = payload.get("markets", {})
+          print("Market coverage:")
+          print(json.dumps(markets, indent=2, ensure_ascii=False))
+          for key in ("providers", "bookmakers", "sports", "region"):
+              if key in payload:
+                  print(f"{key}:")
+                  print(json.dumps(payload[key], indent=2, ensure_ascii=False))
+          print("Coverage-only check complete. No odds endpoint was called.")
+          PY
