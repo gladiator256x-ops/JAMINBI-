@@ -82,11 +82,11 @@ else:
             left.markdown(f"**{row.get('home_team','Unknown')} vs {row.get('away_team','Unknown')}**")
             left.caption(f"{row.get('competition','Competition not supplied')} · {kickoff_label(row)}")
             right.write(status)
-            right.caption("Odds: not connected")
+            right.caption("NO BET · odds unavailable")
 
 st.divider()
 st.subheader("Popular Matches · Predictions")
-st.info("Value opportunities will appear here only when verified team data, current bookmaker prices, and calibrated probabilities are available. Until then, the correct result is NO BET — no odds or probabilities are invented.")
+st.info("NO BET — no verified xG/team-strength inputs, current bookmaker prices, or independently calibrated probabilities are connected. JAMINBI will show a value opportunity only after all required inputs pass freshness and quality checks.")
 st.subheader("Match analysis")
 if fixtures:
     labels = [f"{r.get('home_team','?')} vs {r.get('away_team','?')} · {kickoff_label(r)}" for r in fixtures]
@@ -94,7 +94,7 @@ if fixtures:
     match = fixtures[selected]
     st.write(f"**Competition:** {match.get('competition','Not supplied')}")
     st.write(f"**Status:** {match.get('status','Unknown')}")
-    st.write("**Data gaps:** verified xG, recent form, confirmed absences, and bookmaker prices must be supplied before a value assessment.")
+    st.write("**Current decision:** NO BET.\n\n**Missing evidence:** verified home/away xG or calibrated team-strength inputs; current bookmaker prices matched to this fixture; and independent model validation. No probability, edge, or recommended stake is generated while these inputs are missing.")
 else:
     st.caption("Select a match here once the verified fixture feed is configured.")
 
