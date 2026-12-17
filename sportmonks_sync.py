@@ -1,4 +1,4 @@
-"""Sync verified SportMonks V3 fixtures into the JAMINBI dashboard CSV."""
+"""Sync verified SportMonks V3 fixtures into JAMINBI, excluding Uganda domestic leagues."""
 from __future__ import annotations
 
 import csv
@@ -14,7 +14,8 @@ import requests
 API_ROOT = "https://api.sportmonks.com/v3/football"
 EAT = ZoneInfo("Africa/Kampala")
 OUTPUT = Path("data/fixtures.csv")
-FIELDS = ["fixture_id", "competition", "date", "kickoff_eat", "home_team", "away_team", "status", "source"]
+FIELDS = ["fixture_id", "competition", "competition_country", "date", "kickoff_eat", "home_team", "away_team", "status", "source"]
+EXCLUDED_COMPETITION_COUNTRIES = {"uganda"}
 
 
 def participant_names(fixture: dict) -> tuple[str, str]:
@@ -44,17 +45,23 @@ def kickoff_values(fixture: dict) -> tuple[str, str]:
     return instant.isoformat(), instant.astimezone(EAT).isoformat()
 
 
-def normalize(fixture: dict) -> dict:
+def normalize(fixture: dict) -> dict | None:
+    league = fixture.get("league") or {}
+    country = league.get("country") or {}
+    country_name = str(country.get("name") or league.get("country_name") or "").strip()
+    if country_name.casefold() in EXCLUDED_COMPETITION_COUNTRIES:
+        return None
+
     home, away = participant_names(fixture)
     if not fixture.get("id") or not home or not away:
         raise ValueError(f"Fixture {fixture.get('id', 'unknown')} lacks an ID or both named participants")
-    league = fixture.get("league") or {}
     state = fixture.get("state") or {}
     date_utc, kickoff_eat = kickoff_values(fixture)
     status = state.get("short_name") or state.get("name") or "Unknown"
     return {
         "fixture_id": str(fixture["id"]),
         "competition": str(league.get("name") or "Competition not supplied"),
+        "competition_country": country_name or "Not supplied",
         "date": date_utc,
         "kickoff_eat": kickoff_eat,
         "home_team": home,
@@ -68,7 +75,7 @@ def fetch_fixtures(token: str, start: str, end: str) -> list[dict]:
     url = f"{API_ROOT}/fixtures/between/{start}/{end}"
     params = {
         "api_token": token,
-        "include": "participants;league;state",
+        "include": "participants;league.country;state",
         "per_page": 50,
         "page": 1,
     }
@@ -114,12 +121,17 @@ def main() -> int:
     raw = fetch_fixtures(token, start, end)
     if not raw:
         raise RuntimeError("SportMonks returned zero fixtures; existing CSV preserved.")
-    rows = [normalize(item) for item in raw]
-    # Deduplicate by provider fixture ID and sort chronologically.
+    normalized = [normalize(item) for item in raw]
+    rows = [row for row in normalized if row is not None]
+    excluded = len(normalized) - len(rows)
+    if not rows:
+        raise RuntimeError("No eligible non-Uganda fixtures remained; existing CSV preserved.")
     unique = {row["fixture_id"]: row for row in rows}
     rows = sorted(unique.values(), key=lambda row: row["date"])
     write_csv(rows)
-    print(f"Saved {len(rows)} verified SportMonks fixtures to {OUTPUT}.")
+    print(f"Saved {len(rows)} verified non-Uganda fixtures to {OUTPUT}.")
+    print(f"Excluded {excluded} fixtures from Uganda domestic competitions.")
+    print("Bookmaker region configuration is unchanged; Uganda bookmakers remain permitted.")
     return 0
 
 
