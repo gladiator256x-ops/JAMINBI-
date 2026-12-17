@@ -1,0 +1,41 @@
+name: JAMINBI SportMonks fixture sync
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 3 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jaminbi-sportmonks-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install "requests>=2.31,<3"
+      - name: Fetch and normalize SportMonks fixtures
+        env:
+          SPORTMONKS_API_KEY: ${{ secrets.SPORTMONKS_API_KEY }}
+        run: python sportmonks_sync.py
+      - name: Commit fixture snapshot
+        run: |
+          if git diff --quiet -- data/fixtures.csv; then
+            echo "Fixture snapshot unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fixtures.csv
+          git commit -m "Update verified SportMonks fixtures"
+          git push
