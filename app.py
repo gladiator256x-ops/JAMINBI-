@@ -1,0 +1,101 @@
+"""JAMINBI mobile-first dashboard. Displays only verified local fixture/odds snapshots."""
+from __future__ import annotations
+import csv
+from pathlib import Path
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parent
+FIXTURE_FILE = ROOT / "data" / "fixtures.csv"
+EAT = ZoneInfo("Africa/Kampala")
+
+st.set_page_config(page_title="JAMINBI | Football Intelligence", page_icon="⚽", layout="wide")
+
+st.markdown("""
+<style>
+.block-container {max-width: 1100px; padding-top: 1.2rem; padding-bottom: 2rem;}
+[data-testid="stMetric"] {background: rgba(120,120,120,.08); padding: 14px; border-radius: 12px;}
+.jaminbi-note {padding: 12px 14px; border: 1px solid rgba(128,128,128,.3); border-radius: 12px;}
+</style>
+""", unsafe_allow_html=True)
+
+def load_fixtures():
+    if not FIXTURE_FILE.exists():
+        return [], "No verified fixture file is installed yet."
+    try:
+        with FIXTURE_FILE.open(newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        required = {"fixture_id", "competition", "date", "home_team", "away_team", "status"}
+        if rows and not required.issubset(rows[0]):
+            return [], "Fixture file is missing required columns; data withheld."
+        return rows, None
+    except (OSError, csv.Error, UnicodeError) as exc:
+        return [], f"Could not read fixture data: {exc}"
+
+def kickoff_label(row):
+    raw = row.get("kickoff_eat") or row.get("date") or ""
+    if not raw:
+        return "Kickoff not supplied"
+    try:
+        value = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if value.tzinfo is None:
+            return raw + " (timezone not verified)"
+        return value.astimezone(EAT).strftime("%d %b %Y, %I:%M %p EAT")
+    except ValueError:
+        return raw
+
+st.title("⚽ JAMINBI")
+st.caption("Football data intelligence · Evidence before predictions · East Africa Time")
+st.markdown('<div class="jaminbi-note">PAPER-TRADING ONLY · No bet placement · No invented fixtures or prices</div>', unsafe_allow_html=True)
+
+fixtures, load_error = load_fixtures()
+today = datetime.now(EAT).date()
+def parsed_date(row):
+    try:
+        return datetime.fromisoformat((row.get("kickoff_eat") or row.get("date") or "").replace("Z","+00:00")).date()
+    except ValueError:
+        return None
+
+upcoming = [r for r in fixtures if str(r.get("status","")).lower() in {"scheduled","upcoming","not started","ns"}]
+played = [r for r in fixtures if str(r.get("status","")).lower() in {"finished","ft","complete","completed"}]
+live = [r for r in fixtures if str(r.get("status","")).lower() in {"live","in play","1h","2h","ht"}]
+
+a,b,c,d = st.columns(4)
+a.metric("Fixtures", len(fixtures))
+b.metric("Played Matches", len(played))
+c.metric("Upcoming Matches", len(upcoming))
+d.metric("Live Matches", len(live))
+
+st.subheader("Fixtures")
+st.caption("Main match selector · Today's and upcoming matches appear here when verified fixture data is connected.")
+if load_error:
+    st.info(load_error)
+if not fixtures:
+    st.warning("Fixture feed not connected. No matches are displayed until a verified provider supplies them.")
+else:
+    ordered = sorted(fixtures, key=lambda r: (parsed_date(r) is None, parsed_date(r) or today))
+    for row in ordered:
+        status = str(row.get("status") or "Unknown").upper()
+        with st.container(border=True):
+            left, right = st.columns([3,1])
+            left.markdown(f"**{row.get('home_team','Unknown')} vs {row.get('away_team','Unknown')}**")
+            left.caption(f"{row.get('competition','Competition not supplied')} · {kickoff_label(row)}")
+            right.write(status)
+            right.caption("Odds: not connected")
+
+st.divider()
+st.subheader("Popular Matches · Predictions")
+st.info("Predictions are withheld until verified team xG inputs and current bookmaker prices are available. The model is not yet independently calibrated.")
+st.subheader("Match analysis")
+if fixtures:
+    labels = [f"{r.get('home_team','?')} vs {r.get('away_team','?')} · {kickoff_label(r)}" for r in fixtures]
+    selected = st.selectbox("Select a fixture to inspect", range(len(fixtures)), format_func=lambda i: labels[i])
+    match = fixtures[selected]
+    st.write(f"**Competition:** {match.get('competition','Not supplied')}")
+    st.write(f"**Status:** {match.get('status','Unknown')}")
+    st.write("**Data gaps:** verified xG, recent form, confirmed absences, and bookmaker prices must be supplied before a value assessment.")
+else:
+    st.caption("Select a match here once the verified fixture feed is configured.")
+
+st.caption("JAMINBI is an analytical research tool, not financial advice. All outputs remain paper-only pending prospective validation.")
