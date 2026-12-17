@@ -1,23 +1,32 @@
-# BEN'S AI
+# JAMINBI
 
-Independent modular sports betting research bot. Current defaults: football, 1X2, Over/Under 2.5, BTTS, decimal odds. All provider data must be real and supplied by a configured provider adapter.
+JAMINBI is a quantitative football research dashboard and paper-trading system. It evaluates evidence and price value; it does not guess winners or place bets.
 
-## Odds provider: OddsRelay
-- Configured for the Uganda region (`ug`) and the raw odds endpoint.
-- Uses `ODDSRELAY_KEY` as a server-side secret; never commit API keys.
-- Uganda receives raw bookmaker odds; OddsRelay's matched bookmaker/exchange products are UK & Ireland only. BEN'S AI therefore performs its own price comparison.
-- The adapter reads the public market coverage, quotes token cost first, and blocks paid data calls unless explicitly enabled in code.
-- Raw bookmaker outcome names are not silently guessed. The current normalizer supports exact team-name 1X2 outcomes, 2.5 totals and common BTTS labels where OddsRelay exposes those market keys.
-- Fixture and team-statistics/xG data are separate from odds and still need a verified source.
+## Dashboard
+Run locally:
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The mobile-friendly dashboard includes Fixtures, Played Matches, Upcoming Matches, Live Matches, and Popular Matches / Predictions. Fixtures are read from `data/fixtures.csv`. Until a verified fixture provider is connected, the dashboard explicitly shows that the feed is unavailable rather than fabricating matches. Kickoff display uses East Africa Time when the source timestamp includes a timezone.
+
+## Current data status
+- Odds adapter: OddsRelay Uganda raw-odds client exists; token spending is blocked unless explicitly opted in.
+- Fixtures and team statistics/xG: no verified live provider is connected yet.
+- Predictions: independent Poisson model exists, but it is not calibrated or independently validated.
+- Bookmaker price comparison and value screening: foundational functions exist; full dashboard integration remains incomplete.
+- Paper-trading is the default. No bet-placement integration or live execution exists.
+
+## Analysis requirements
+Use verified fixture identity, current decimal odds, and reliable team inputs. Remove bookmaker overround for complete outcome sets. A candidate must clear the minimum probability-edge threshold before it can be considered. Missing or stale inputs mean NO BET / NO PREDICTION.
 
 ## Safety
-- Paper mode is enabled by default.
-- No bookmaker bet-placement integration exists.
-- No live bet execution is implemented.
-- Missing fixtures, odds, stats, or model inputs are errors/omissions, never invented.
-- Maximum stake is capped at 2% of bankroll; fractional Kelly defaults to 0.25x.
-- Daily stop-loss defaults to 5% of bankroll.
-- Optional risk gate can veto or reduce stake only.
+- Paper mode by default; no real-money execution.
+- No parlays.
+- No invented fixtures, odds, xG, injuries, or results.
+- Maximum stake remains capped at 2% of bankroll; fractional Kelly defaults to 0.25x.
+- Independent chronological backtesting and prospective validation are required before any activation is considered.
 
 ## Setup
 ```bash
@@ -25,23 +34,8 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# Add ODDSRELAY_KEY to your local .env or GitHub Actions secret.
 pytest -q
-python bot.py
+streamlit run app.py
 ```
 
-## Normalized input contract
-Fixture: `id`, `home_xg`, `away_xg` where xG values come from verified historical/team data.
-Odds quote: `market` (1X2, OU_2.5, BTTS), `selection` (HOME/DRAW/AWAY, OVER/UNDER, YES/NO), `odds` (decimal > 1).
-
-## Model
-A deterministic independent Poisson scoreline matrix generates fair probabilities. It is not yet calibrated or validated and must not be treated as a proven edge. Vig removal is available for complete bookmaker outcome sets. EV is probability × decimal odds − 1.
-
-## Logging
-SQLite stores odds snapshots, bet records, closing odds, and settled P&L; CLV can be calculated from stored opening and closing prices. Automated closing-price collection and settlement are not configured yet.
-
-## Remaining integration work
-- Add the OddsRelay API key as a GitHub Actions secret named `ODDSRELAY_KEY` (do not paste it into chat or commit it).
-- Confirm actual Uganda bookmaker and market coverage using the key's `/v2/regions` and `/v2/coverage?region=ug` responses.
-- Add a separate verified fixtures/xG provider and connect normalized events to the model.
-- Run paper-only prospective validation before considering any other mode.
+Never commit API keys. Configure provider credentials as environment variables or GitHub Actions secrets.
