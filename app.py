@@ -1,13 +1,17 @@
 """JAMINBI mobile-first dashboard. Displays only verified local fixture/odds snapshots."""
 from __future__ import annotations
 import csv
+import json
 from pathlib import Path
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
+from odds_matching import match_event_to_fixture
+from oddsrelay import normalize_raw_events
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
 FIXTURE_FILE = ROOT / "data" / "fixtures.csv"
+ODDS_CACHE_FILE = ROOT / "oddsrelay" / "international_soccer_odds.json"
 EAT = ZoneInfo("Africa/Kampala")
 
 st.set_page_config(page_title="JAMINBI | Football Intelligence", page_icon="⚽", layout="wide")
@@ -32,6 +36,40 @@ def load_fixtures():
         return rows, None
     except (OSError, csv.Error, UnicodeError) as exc:
         return [], f"Could not read fixture data: {exc}"
+
+def load_matched_odds(fixture):
+    """Read an optional local OddsRelay cache; never makes a network request."""
+    if not ODDS_CACHE_FILE.exists():
+        return [], "No OddsRelay odds cache is installed."
+    try:
+        with ODDS_CACHE_FILE.open(encoding="utf-8") as f:
+            payload = json.load(f)
+        events = payload.get("data", []) if isinstance(payload, dict) else []
+        if not isinstance(events, list):
+            return [], "Odds cache format is invalid; prices withheld."
+        event = match_event_to_fixture(fixture, events)
+        if event is None:
+            return [], "No unique exact team/kickoff match found in the odds cache."
+        normalized = normalize_raw_events([event]).get(str(event.get("id")), [])
+        fresh = []
+        now = datetime.now(timezone.utc)
+        for quote in normalized:
+            stamp = quote.get("last_update")
+            try:
+                updated = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))
+                if updated.tzinfo is None:
+                    continue
+                age_seconds = (now - updated.astimezone(timezone.utc)).total_seconds()
+            except (TypeError, ValueError):
+                continue
+            if 0 <= age_seconds <= 6 * 60 * 60:
+                fresh.append(quote)
+        if not fresh:
+            return [], "Matched event has no verified bookmaker prices updated within 6 hours."
+        return fresh, None
+    except (OSError, UnicodeError, json.JSONDecodeError, TypeError, ValueError):
+        return [], "Odds cache could not be read safely; prices withheld."
+
 
 def kickoff_label(row):
     raw = row.get("kickoff_eat") or row.get("date") or ""
@@ -82,7 +120,11 @@ else:
             left.markdown(f"**{row.get('home_team','Unknown')} vs {row.get('away_team','Unknown')}**")
             left.caption(f"{row.get('competition','Competition not supplied')} · {kickoff_label(row)}")
             right.write(status)
-            right.caption("NO BET · odds unavailable")
+            quotes, odds_error = load_matched_odds(row)
+            if quotes:
+                right.caption(f"{len(quotes)} fresh odds quotes · model inputs still required")
+            else:
+                right.caption("NO BET · odds unavailable")
 
 st.divider()
 st.subheader("Popular Matches · Predictions")
@@ -94,7 +136,14 @@ if fixtures:
     match = fixtures[selected]
     st.write(f"**Competition:** {match.get('competition','Not supplied')}")
     st.write(f"**Status:** {match.get('status','Unknown')}")
-    st.write("**Current decision:** NO BET.\n\n**Missing evidence:** verified home/away xG or calibrated team-strength inputs; current bookmaker prices matched to this fixture; and independent model validation. No probability, edge, or recommended stake is generated while these inputs are missing.")
+    quotes, odds_error = load_matched_odds(match)
+    st.write("**Current decision:** NO BET.")
+    if quotes:
+        st.write("**Fresh matched bookmaker prices**")
+        st.dataframe(quotes, use_container_width=True, hide_index=True)
+    else:
+        st.caption(odds_error or "No verified bookmaker prices available.")
+    st.write("**Still required:** verified home/away xG or calibrated team-strength inputs and independent model validation. No probability, edge, or recommended stake is generated while these inputs are missing.")
 else:
     st.caption("Select a match here once the verified fixture feed is configured.")
 
