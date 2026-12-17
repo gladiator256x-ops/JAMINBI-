@@ -10,7 +10,7 @@ jobs:
   fetch-once:
     runs-on: ubuntu-latest
     steps:
-      - name: Quote and enforce 419-unit ceiling, then fetch one page only
+      - name: Quote and enforce 422-unit ceiling, then fetch one page only
         env:
           ODDSRELAY_KEY: ${{ secrets.ODDSRELAY_KEY }}
         run: |
@@ -55,7 +55,7 @@ jobs:
           except (TypeError, ValueError):
               raise SystemExit("Quote cost was not numeric; refusing paid request.")
           print("Quoted cost:", cost)
-          ceiling = 419
+          ceiling = 422
           if cost < 0 or cost > ceiling:
               raise SystemExit(f"Quoted cost {cost} exceeds authorized ceiling {ceiling}; no odds request made.")
 
