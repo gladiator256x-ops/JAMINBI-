@@ -1,0 +1,59 @@
+fixture_id,competition,date,kickoff_eat,home_team,away_team,status,source
+19735080,Bundesliga,2026-12-18T19:30:00+00:00,2026-12-18T22:30:00+03:00,FC Bayern München,Werder Bremen,NS,SportMonks V3
+19722051,Premier League,2026-12-19T12:30:00+00:00,2026-12-19T15:30:00+03:00,Brentford,Newcastle United,NS,SportMonks V3
+19735072,Bundesliga,2026-12-19T14:30:00+00:00,2026-12-19T17:30:00+03:00,Elversberg,Hamburger SV,NS,SportMonks V3
+19735075,Bundesliga,2026-12-19T14:30:00+00:00,2026-12-19T17:30:00+03:00,FSV Mainz 05,FC Köln,NS,SportMonks V3
+19735076,Bundesliga,2026-12-19T14:30:00+00:00,2026-12-19T17:30:00+03:00,FC Augsburg,Paderborn,NS,SportMonks V3
+19735078,Bundesliga,2026-12-19T14:30:00+00:00,2026-12-19T17:30:00+03:00,Bayer 04 Leverkusen,Eintracht Frankfurt,NS,SportMonks V3
+19722046,Premier League,2026-12-19T15:00:00+00:00,2026-12-19T18:00:00+03:00,Manchester City,Hull City,NS,SportMonks V3
+19722048,Premier League,2026-12-19T15:00:00+00:00,2026-12-19T18:00:00+03:00,Leeds United,Fulham,NS,SportMonks V3
+19722053,Premier League,2026-12-19T15:00:00+00:00,2026-12-19T18:00:00+03:00,AFC Bournemouth,Coventry City,NS,SportMonks V3
+19722710,Premiership,2026-12-19T15:00:00+00:00,2026-12-19T18:00:00+03:00,St. Mirren,Falkirk,NS,SportMonks V3
+19722712,Premiership,2026-12-19T15:00:00+00:00,2026-12-19T18:00:00+03:00,Motherwell,Dundee,NS,SportMonks V3
+19722713,Premiership,2026-12-19T15:00:00+00:00,2026-12-19T18:00:00+03:00,Hibernian,St. Johnstone,NS,SportMonks V3
+19722714,Premiership,2026-12-19T15:00:00+00:00,2026-12-19T18:00:00+03:00,Dundee United,Kilmarnock,NS,SportMonks V3
+19722047,Premier League,2026-12-19T17:30:00+00:00,2026-12-19T20:30:00+03:00,Liverpool,Tottenham Hotspur,NS,SportMonks V3
+19735079,Bundesliga,2026-12-19T17:30:00+00:00,2026-12-19T20:30:00+03:00,RB Leipzig,Borussia Dortmund,NS,SportMonks V3
+19722715,Premiership,2026-12-20T12:00:00+00:00,2026-12-20T15:00:00+03:00,Aberdeen,Celtic,NS,SportMonks V3
+19722044,Premier League,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,Sunderland,Crystal Palace,NS,SportMonks V3
+19722045,Premier League,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,Nottingham Forest,Everton,NS,SportMonks V3
+19722050,Premier League,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,Brighton & Hove Albion,Ipswich Town,NS,SportMonks V3
+19722711,Premiership,2026-12-20T14:30:00+00:00,2026-12-20T17:30:00+03:00,Rangers,Hearts,NS,SportMonks V3
+19735077,Bundesliga,2026-12-20T14:30:00+00:00,2026-12-20T17:30:00+03:00,SC Freiburg,VfB Stuttgart,NS,SportMonks V3
+19722052,Premier League,2026-12-20T16:30:00+00:00,2026-12-20T19:30:00+03:00,Arsenal,Manchester United,NS,SportMonks V3
+19735074,Bundesliga,2026-12-20T16:30:00+00:00,2026-12-20T19:30:00+03:00,FC Union Berlin,TSG Hoffenheim,NS,SportMonks V3
+19735073,Bundesliga,2026-12-20T18:30:00+00:00,2026-12-20T21:30:00+03:00,Schalke 04,Borussia Mönchengladbach,NS,SportMonks V3
+19722049,Premier League,2026-12-21T20:00:00+00:00,2026-12-21T23:00:00+03:00,Chelsea,Aston Villa,NS,SportMonks V3
+19722043,Premier League,2026-12-26T12:30:00+00:00,2026-12-26T15:30:00+03:00,Aston Villa,Leeds United,NS,SportMonks V3
+19722034,Premier League,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,Tottenham Hotspur,AFC Bournemouth,NS,SportMonks V3
+19722037,Premier League,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,Ipswich Town,Brentford,NS,SportMonks V3
+19722039,Premier League,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,Fulham,Brighton & Hove Albion,NS,SportMonks V3
+19722040,Premier League,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,Everton,Sunderland,NS,SportMonks V3
+19722704,Premiership,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,St. Johnstone,Aberdeen,NS,SportMonks V3
+19722707,Premiership,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,Falkirk,Dundee United,NS,SportMonks V3
+19722708,Premiership,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,Dundee,St. Mirren,NS,SportMonks V3
+19722709,Premiership,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,Celtic,Motherwell,NS,SportMonks V3
+19722038,Premier League,2026-12-26T17:30:00+00:00,2026-12-26T20:30:00+03:00,Hull City,Liverpool,NS,SportMonks V3
+19722705,Premiership,2026-12-26T17:45:00+00:00,2026-12-26T20:45:00+03:00,Kilmarnock,Rangers,NS,SportMonks V3
+19722035,Premier League,2026-12-26T20:00:00+00:00,2026-12-26T23:00:00+03:00,Newcastle United,Manchester City,NS,SportMonks V3
+19722706,Premiership,2026-12-27T12:00:00+00:00,2026-12-27T15:00:00+03:00,Hearts,Hibernian,NS,SportMonks V3
+19722042,Premier League,2026-12-27T14:00:00+00:00,2026-12-27T17:00:00+03:00,Coventry City,Chelsea,NS,SportMonks V3
+19722036,Premier League,2026-12-27T16:30:00+00:00,2026-12-27T19:30:00+03:00,Manchester United,Nottingham Forest,NS,SportMonks V3
+19722041,Premier League,2026-12-27T19:00:00+00:00,2026-12-27T22:00:00+03:00,Crystal Palace,Arsenal,NS,SportMonks V3
+19722024,Premier League,2026-12-29T19:30:00+00:00,2026-12-29T22:30:00+03:00,Tottenham Hotspur,Brighton & Hove Albion,NS,SportMonks V3
+19722028,Premier League,2026-12-29T19:30:00+00:00,2026-12-29T22:30:00+03:00,Hull City,Leeds United,NS,SportMonks V3
+19722030,Premier League,2026-12-29T20:15:00+00:00,2026-12-29T23:15:00+03:00,Everton,Manchester City,NS,SportMonks V3
+19722025,Premier League,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,Newcastle United,Nottingham Forest,NS,SportMonks V3
+19722026,Premier League,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,Manchester United,Sunderland,NS,SportMonks V3
+19722029,Premier League,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,Fulham,Arsenal,NS,SportMonks V3
+19722031,Premier League,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,Crystal Palace,AFC Bournemouth,NS,SportMonks V3
+19722032,Premier League,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,Coventry City,Brentford,NS,SportMonks V3
+19722698,Premiership,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,St. Johnstone,Hearts,NS,SportMonks V3
+19722699,Premiership,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,Rangers,Dundee,NS,SportMonks V3
+19722700,Premiership,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,Kilmarnock,Falkirk,NS,SportMonks V3
+19722701,Premiership,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,Hibernian,St. Mirren,NS,SportMonks V3
+19722702,Premiership,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,Dundee United,Celtic,NS,SportMonks V3
+19722703,Premiership,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,Aberdeen,Motherwell,NS,SportMonks V3
+19722027,Premier League,2026-12-30T20:15:00+00:00,2026-12-30T23:15:00+03:00,Ipswich Town,Chelsea,NS,SportMonks V3
+19722033,Premier League,2026-12-30T20:15:00+00:00,2026-12-30T23:15:00+03:00,Aston Villa,Liverpool,NS,SportMonks V3
+19722018,Premier League,2027-01-01T20:00:00+00:00,2027-01-01T23:00:00+03:00,Leeds United,Everton,NS,SportMonks V3
