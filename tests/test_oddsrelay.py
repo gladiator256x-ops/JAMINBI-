@@ -1,6 +1,7 @@
 import pytest
 from oddsrelay import OddsRelayClient, normalize_raw_events
 
+
 def sample_event():
     return {
         "id": "or_evt_test",
@@ -25,6 +26,7 @@ def sample_event():
         }]
     }
 
+
 def test_raw_event_normalizes_supported_markets_without_guessing():
     result = normalize_raw_events([sample_event()])
     rows = result["or_evt_test"]
@@ -35,12 +37,19 @@ def test_raw_event_normalizes_supported_markets_without_guessing():
     }
     assert all(r["bookmaker"] == "test_book" for r in rows)
 
-def test_unknown_event_and_unmatched_team_names_are_not_guessed():
+
+def test_unmatched_team_names_are_not_guessed_but_other_markets_survive():
     event = sample_event()
     event["bookmakers"][0]["markets"][0]["outcomes"] = [
         {"name": "A different label", "price": 2.0}
     ]
-    assert normalize_raw_events([event])["or_evt_test"] == []
+    rows = normalize_raw_events([event])["or_evt_test"]
+    assert not [r for r in rows if r["market"] == "1X2"]
+    assert {(r["market"], r["selection"]) for r in rows} == {
+        ("OU_2.5", "OVER"), ("OU_2.5", "UNDER"),
+        ("BTTS", "YES"), ("BTTS", "NO")
+    }
+
 
 def test_paid_odds_fetch_requires_explicit_permission():
     client = OddsRelayClient(api_key="test-key")
