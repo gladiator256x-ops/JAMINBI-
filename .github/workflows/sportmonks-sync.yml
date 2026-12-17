@@ -32,12 +32,12 @@ jobs:
         run: python sportmonks_sync.py
       - name: Commit fixture snapshot
         run: |
-          if git diff --quiet -- data/fixtures.csv; then
+          git add data/fixtures.csv
+          if git diff --cached --quiet -- data/fixtures.csv; then
             echo "Fixture snapshot unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fixtures.csv
+          git config user.email "41898282+users.noreply.github.com"
           git commit -m "Update verified SportMonks fixtures"
           git push
