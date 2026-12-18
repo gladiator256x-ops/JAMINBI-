@@ -16,10 +16,10 @@ jobs:
   import-odds:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out main
+      - name: Check out importer branch
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
 
       - name: Download the successful one-page odds artifact
         uses: actions/download-artifact@v4
@@ -30,12 +30,13 @@ jobs:
           run-id: ${{ inputs.run_id }}
           path: incoming-odds
 
-      - name: Validate and remove simulated competitions
+      - name: Validate and filter eligible competitions
         run: |
           set -euo pipefail
           python - <<'PY'
           import json
           from pathlib import Path
+          from oddsrelay_filter import filter_eligible_events
 
           source = Path("incoming-odds/international_soccer_odds.json")
           if not source.is_file():
@@ -44,40 +45,27 @@ jobs:
           if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
               raise SystemExit("Odds artifact has an unexpected structure.")
 
-          events = payload["data"]
-          excluded_terms = ("srl", "simulated", "simulation", "virtual")
-          # Exclude Uganda domestic competitions, but retain Uganda-region bookmakers.
-          excluded_uganda_terms = ("uganda", "ugandan")
-          kept = []
-          removed = 0
-          for event in events:
-              label = " ".join(str(event.get(k, "")) for k in ("sport_key", "sport_title")).casefold()
-              if any(term in label for term in excluded_terms):
-                  removed += 1
-                  continue
-              if any(term in label for term in excluded_uganda_terms):
-                  removed += 1
-                  continue
-              kept.append(event)
-
+          kept, removed = filter_eligible_events(payload["data"])
           if not kept:
-              raise SystemExit("No eligible non-simulated events remain; refusing to publish an empty cache.")
+              raise SystemExit("No eligible events remain after filtering; refusing to publish an empty cache.")
+
           payload["data"] = kept
           payload.setdefault("meta", {})["imported_from_run"] = "${{ inputs.run_id }}"
-          payload["meta"]["simulated_events_removed"] = removed
+          payload["meta"]["simulated_events_removed"] = removed["simulated"]
+          payload["meta"]["uganda_domestic_events_removed"] = removed["uganda_domestic"]
           payload["meta"]["imported_event_count"] = len(kept)
 
           destination = Path("oddsrelay/international_soccer_odds.json")
           destination.parent.mkdir(parents=True, exist_ok=True)
           destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
-          assert len(kept) > 0
-          assert all(not any(term in " ".join(str(event.get(k, "")) for k in ("sport_key", "sport_title")).casefold() for term in excluded_terms + excluded_uganda_terms) for event in kept)
-          print(f"Validated {len(kept)} eligible events; removed {removed} excluded events.")
-          print("Uganda domestic competitions excluded; Uganda bookmaker region remains allowed.")
+          print(f"Validated {len(kept)} eligible events.")
+          print(f"Removed {removed['simulated']} simulated events and {removed['uganda_domestic']} Uganda domestic events.")
+          print("Bookmaker keys and regions are not used for country filtering; Uganda-region bookmakers remain eligible.")
           print("This imports the existing artifact; it makes no OddsRelay API request.")
           PY
 
       - name: Commit odds cache to main
+        if: github.ref == 'refs/heads/main'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -87,5 +75,5 @@ jobs:
             echo "Odds cache is unchanged; no commit needed."
             exit 0
           fi
-          git commit -m "Import verified one-page OddsRelay cache"
+          git commit -m "Import filtered one-page OddsRelay cache"
           git push origin HEAD:main
