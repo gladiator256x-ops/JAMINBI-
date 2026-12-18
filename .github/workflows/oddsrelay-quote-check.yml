@@ -2,6 +2,9 @@ name: JAMINBI OddsRelay quote-only check
 
 on:
   workflow_dispatch:
+  schedule:
+    # Daily provider quote check; this does not fetch or import raw odds.
+    - cron: "45 4 * * *"
 
 permissions:
   contents: read
