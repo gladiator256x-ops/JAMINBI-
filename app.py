@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from odds_matching import match_event_to_fixture
 from oddsrelay import normalize_raw_events
 from odds_comparison import compare_bookmaker_prices
+from odds_snapshot import prepare_snapshot
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
@@ -38,14 +39,29 @@ def load_fixtures():
     except (OSError, csv.Error, UnicodeError) as exc:
         return [], f"Could not read fixture data: {exc}"
 
-def load_odds_feed_status():
-    """Return truthful metadata for the locally imported odds snapshot."""
+def get_odds_payload():
+    """Prefer a validated session upload; otherwise read the optional local snapshot."""
+    uploaded = st.session_state.get("jaminbi_uploaded_odds_snapshot")
+    if isinstance(uploaded, dict):
+        return uploaded
     if not ODDS_CACHE_FILE.exists():
         return None
     try:
         with ODDS_CACHE_FILE.open(encoding="utf-8") as f:
             payload = json.load(f)
-        if not isinstance(payload, dict):
+        return payload if isinstance(payload, dict) else None
+    except (OSError, UnicodeError, json.JSONDecodeError, TypeError, ValueError):
+        return None
+
+
+def load_odds_feed_status():
+    """Return truthful metadata for the active imported odds snapshot."""
+    payload = get_odds_payload()
+    if payload is None:
+        return None
+    try:
+        meta = payload.get("meta", {})
+        if not isinstance(meta, dict):
             return None
         meta = payload.get("meta", {})
         if not isinstance(meta, dict):
@@ -56,17 +72,16 @@ def load_odds_feed_status():
             "processed_at": meta.get("processed_at"),
             "has_more": bool(meta.get("next_cursor")),
         }
-    except (OSError, UnicodeError, json.JSONDecodeError, TypeError, ValueError):
+    except (TypeError, ValueError):
         return None
 
 def load_matched_odds(fixture):
-    """Read an optional local OddsRelay cache; never makes a network request."""
-    if not ODDS_CACHE_FILE.exists():
-        return [], "No OddsRelay odds cache is installed."
+    """Read a validated session upload or local cache; never makes a network request."""
+    payload = get_odds_payload()
+    if payload is None:
+        return [], "No OddsRelay snapshot has been imported."
     try:
-        with ODDS_CACHE_FILE.open(encoding="utf-8") as f:
-            payload = json.load(f)
-        events = payload.get("data", []) if isinstance(payload, dict) else []
+        events = payload.get("data", [])
         if not isinstance(events, list):
             return [], "Odds cache format is invalid; prices withheld."
         event = match_event_to_fixture(fixture, events)
@@ -108,6 +123,21 @@ def kickoff_label(row):
 st.title("⚽ JAMINBI")
 st.caption("Football data intelligence · Evidence before predictions · East Africa Time")
 st.markdown('<div class="jaminbi-note">VALUE OPPORTUNITY SCREENING · No bet placement · No invented fixtures or prices</div>', unsafe_allow_html=True)
+
+with st.expander("Import saved OddsRelay odds (no API call)", expanded=False):
+    st.caption("Upload a raw JSON response you already have. This does not contact OddsRelay or spend credits. Uploaded data remains in this browser session.")
+    uploaded_odds = st.file_uploader("OddsRelay raw JSON file", type=["json"], key="jaminbi_odds_upload")
+    if uploaded_odds is not None:
+        try:
+            parsed_upload = json.loads(uploaded_odds.getvalue().decode("utf-8"))
+            validated_upload = prepare_snapshot(parsed_upload)
+            st.session_state["jaminbi_uploaded_odds_snapshot"] = validated_upload
+            st.success(f"Validated {validated_upload['meta']['imported_event_count']} unique events for this session.")
+        except (UnicodeError, json.JSONDecodeError, ValueError, TypeError) as exc:
+            st.error(f"Snapshot rejected; existing odds data remains unchanged. {exc}")
+    if st.button("Clear uploaded odds from this session"):
+        st.session_state.pop("jaminbi_uploaded_odds_snapshot", None)
+        st.rerun()
 
 fixtures, load_error = load_fixtures()
 today = datetime.now(EAT).date()
