@@ -18,14 +18,14 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install "requests>=2.31,<3"
-      - name: Probe one team's season statistics
+      - name: Inspect one team's season-statistic types
         env:
           SPORTMONKS_API_KEY: ${{ secrets.SPORTMONKS_API_KEY }}
         run: |
           python - <<'PY'
           import csv
+          import json
           import os
-          import sys
           import requests
 
           with open("data/fixtures.csv", newline="", encoding="utf-8") as handle:
@@ -63,13 +63,31 @@ jobs:
           if stats is None:
               print("Request succeeded, but no statistics field was returned for this team/season.")
               raise SystemExit(2)
-          count = len(stats) if isinstance(stats, list) else 1
-          detail_count = sum(
-              len(item.get("details") or [])
-              for item in stats
-              if isinstance(item, dict)
-          ) if isinstance(stats, list) else 0
-          print(f"Statistics records returned: {count}")
-          print(f"Statistic detail rows returned: {detail_count}")
-          print("Team-statistics endpoint is accessible; inspect coverage before using values.")
+
+          records = stats if isinstance(stats, list) else [stats]
+          details = []
+          for record in records:
+              if isinstance(record, dict):
+                  details.extend(record.get("details") or [])
+
+          print(f"Statistics records returned: {len(records)}")
+          print(f"Statistic detail rows returned: {len(details)}")
+          print("Returned statistic types and values (for schema inspection):")
+          for detail in details:
+              if not isinstance(detail, dict):
+                  continue
+              stat_type = detail.get("type") or {}
+              if isinstance(stat_type, dict):
+                  label = stat_type.get("name") or stat_type.get("developer_name") or stat_type.get("id")
+              else:
+                  label = stat_type
+              value = detail.get("value")
+              if value is None:
+                  value = detail.get("data")
+              print(json.dumps({
+                  "type": label or "unlabelled",
+                  "type_id": detail.get("type_id"),
+                  "value": value,
+              }, ensure_ascii=False, default=str))
+          print("Inspection complete. Do not treat absent statistics as zero.")
           PY
