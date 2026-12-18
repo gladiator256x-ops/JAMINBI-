@@ -46,7 +46,7 @@ jobs:
               except (OSError, EOFError, UnicodeDecodeError, json.JSONDecodeError) as exc:
                   raise SystemExit(f"Could not decode OddsRelay response safely: {type(exc).__name__}: {exc}")
 
-          status, quote = get({**common, "quote": "true"})
+          status, quote, _ = get({**common, "quote": "true"})
           print("Quote HTTP status:", status)
           if not isinstance(quote, dict) or "cost" not in quote:
               raise SystemExit("Quote response did not contain a top-level cost; refusing paid request.")
