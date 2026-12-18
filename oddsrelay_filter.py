@@ -6,7 +6,7 @@ from typing import Any
 
 SIMULATED_TERMS = {"srl", "simulated", "simulation", "virtual"}
 UGANDA_NAMES = {"uganda", "ugandan"}
-COUNTRY_CODE_FIELDS = {"country_code", "country_iso", "iso2", "iso3"}
+COUNTRY_CODE_FIELDS = {"country_code", "country_iso", "code", "iso2", "iso3"}
 
 
 def _tokens(value: Any) -> set[str]:
