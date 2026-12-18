@@ -58,7 +58,7 @@ jobs:
 
           destination = Path("oddsrelay/international_soccer_odds.json")
           destination.parent.mkdir(parents=True, exist_ok=True)
-          destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(f"Validated complete feed: {payload['meta']['total']} raw events across {payload['meta']['pages_fetched']} pages.")
           print(f"Observed cumulative token cost: {payload['meta']['observed_token_cost_total']}/422.")
           print(f"Retained {len(kept)} eligible events.")
