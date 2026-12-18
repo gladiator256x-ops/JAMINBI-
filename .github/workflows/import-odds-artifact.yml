@@ -6,7 +6,6 @@ on:
       run_id:
         description: "Successful OddsRelay fetch workflow run ID"
         required: true
-        default: "50184331216"
 
 permissions:
   actions: read
