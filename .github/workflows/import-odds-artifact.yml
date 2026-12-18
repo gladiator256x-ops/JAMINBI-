@@ -29,20 +29,22 @@ jobs:
           run-id: ${{ inputs.run_id }}
           path: incoming-odds
 
-      - name: Validate and filter eligible competitions
+      - name: Validate completeness, cost, and eligible competitions
         run: |
           set -euo pipefail
           python - <<'PY'
           import json
           from pathlib import Path
-          from oddsrelay_filter import filter_eligible_events
+          from oddsrelay_filter import filter_eligible_events, validate_complete_feed
 
           source = Path("incoming-odds/international_soccer_odds.json")
           if not source.is_file():
               raise SystemExit("Odds artifact is missing the expected JSON file.")
           payload = json.loads(source.read_text(encoding="utf-8"))
-          if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
-              raise SystemExit("Odds artifact has an unexpected structure.")
+          try:
+              validate_complete_feed(payload, ceiling=422)
+          except ValueError as exc:
+              raise SystemExit(f"Refusing unsafe or incomplete odds artifact: {exc}")
 
           kept, removed = filter_eligible_events(payload["data"])
           if not kept:
@@ -56,8 +58,10 @@ jobs:
 
           destination = Path("oddsrelay/international_soccer_odds.json")
           destination.parent.mkdir(parents=True, exist_ok=True)
-          destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print(f"Validated {len(kept)} eligible events.")
+          destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          print(f"Validated complete feed: {payload['meta']['total']} raw events across {payload['meta']['pages_fetched']} pages.")
+          print(f"Observed cumulative token cost: {payload['meta']['observed_token_cost_total']}/422.")
+          print(f"Retained {len(kept)} eligible events.")
           print(f"Removed {removed['simulated']} simulated events and {removed['uganda_domestic']} Uganda domestic events.")
           print("Bookmaker keys and regions are not used for country filtering; Uganda-region bookmakers remain eligible.")
           print("This imports the existing artifact; it makes no OddsRelay API request.")
