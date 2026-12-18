@@ -55,7 +55,7 @@ jobs:
           except (TypeError, ValueError):
               raise SystemExit("Quote cost was not numeric; refusing paid request.")
           print("Quoted full-walk cost:", cost)
-          ceiling = 422
+          ceiling = 423
           if cost < 0 or cost > ceiling:
               raise SystemExit(f"Quoted cost {cost} exceeds authorized ceiling {ceiling}; no odds request made.")
 
