@@ -65,6 +65,7 @@ jobs:
           first_payload = None
           pages = 0
           reported_total = None
+          raw_events_seen = 0
           while True:
               page_params = dict(common)
               if cursor:
@@ -82,6 +83,7 @@ jobs:
               pages += 1
               if pages > 30:
                   raise SystemExit("Pagination exceeded the 30-page safety limit.")
+              raw_events_seen += len(payload["data"])
               for event in payload["data"]:
                   event_id = event.get("id")
                   if not event_id:
@@ -110,9 +112,7 @@ jobs:
           first_payload.setdefault("meta", {})["next_cursor"] = None
           first_payload["meta"]["imported_event_count"] = len(events)
           first_payload["meta"]["pages_fetched"] = pages
-          first_payload["meta"]["duplicate_event_ids_removed"] = sum(
-              len(page.get("data", [])) for page in [] 
-          )
+          first_payload["meta"]["duplicate_event_ids_removed"] = raw_events_seen - len(events)
           os.makedirs("oddsrelay", exist_ok=True)
           with open("oddsrelay/international_soccer_odds.json", "w", encoding="utf-8") as f:
               json.dump(first_payload, f, ensure_ascii=False, indent=2)
@@ -125,6 +125,7 @@ jobs:
           print("Unique events fetched:", len(events))
           print("Provider total:", reported_total)
           print("Pages fetched:", pages)
+          print("Duplicate event IDs removed:", raw_events_seen - len(events))
           print("Bookmakers represented:", ", ".join(sorted(bookmakers)) or "none")
           print("Markets represented:", ", ".join(sorted(markets)) or "none")
           print("Saved complete raw response to oddsrelay/international_soccer_odds.json")
