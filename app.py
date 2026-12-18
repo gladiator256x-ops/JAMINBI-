@@ -95,7 +95,7 @@ def parsed_date(row):
     except ValueError:
         return None
 
-upcoming = [r for r in fixtures if str(r.get("status","")).lower() in {"scheduled","upcoming","not started","ns"}]
+upcoming = [r for r in fixtures if str(r.get("status","")).lower() in {"scheduled","upcoming","not started","ns","not_started"}]
 played = [r for r in fixtures if str(r.get("status","")).lower() in {"finished","ft","complete","completed"}]
 live = [r for r in fixtures if str(r.get("status","")).lower() in {"live","in play","1h","2h","ht"}]
 
