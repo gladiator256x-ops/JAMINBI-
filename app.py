@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from odds_matching import match_event_to_fixture
 from oddsrelay import normalize_raw_events
+from odds_comparison import compare_bookmaker_prices
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parent
@@ -158,7 +159,9 @@ else:
             right.write(status)
             quotes, odds_error = load_matched_odds(row)
             if quotes:
-                right.caption(f"{len(quotes)} fresh odds quotes · model inputs still required")
+                comparison = compare_bookmaker_prices(quotes)
+                best_count = sum(1 for item in comparison if item["best_price"])
+                right.caption(f"{len(quotes)} fresh quotes · {best_count} best-price rows · model inputs still required")
             else:
                 right.caption("NO BET · odds unavailable")
 
@@ -175,8 +178,10 @@ if fixtures:
     quotes, odds_error = load_matched_odds(match)
     st.write("**Current decision:** NO BET.")
     if quotes:
-        st.write("**Fresh matched bookmaker prices**")
-        st.dataframe(quotes, use_container_width=True, hide_index=True)
+        st.write("**Fresh bookmaker price comparison**")
+        comparison = compare_bookmaker_prices(quotes)
+        st.caption("Best price is marked for each market and selection. This is price comparison only, not a prediction or bet recommendation.")
+        st.dataframe(comparison, use_container_width=True, hide_index=True)
     else:
         st.caption(odds_error or "No verified bookmaker prices available.")
     st.write("**Still required:** verified home/away xG or calibrated team-strength inputs and independent model validation. No probability, edge, or recommended stake is generated while these inputs are missing.")
