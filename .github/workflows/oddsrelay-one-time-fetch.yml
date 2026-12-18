@@ -10,7 +10,7 @@ jobs:
   fetch-once:
     runs-on: ubuntu-latest
     steps:
-      - name: Quote and enforce 422-unit ceiling, then fetch one page only
+      - name: Quote and enforce 422-unit ceiling, then fetch every page
         env:
           ODDSRELAY_KEY: ${{ secrets.ODDSRELAY_KEY }}
         run: |
@@ -38,7 +38,7 @@ jobs:
                       encoding = (response.headers.get("Content-Encoding") or "").lower()
                       if "gzip" in encoding:
                           body = gzip.decompress(body)
-                      return response.status, json.loads(body.decode("utf-8"))
+                      return response.status, json.loads(body.decode("utf-8")), dict(response.headers)
               except urllib.error.HTTPError as exc:
                   print("OddsRelay HTTP error:", exc.code)
                   print(exc.read(500).decode("utf-8", "replace"))
@@ -54,34 +54,84 @@ jobs:
               cost = float(quote["cost"])
           except (TypeError, ValueError):
               raise SystemExit("Quote cost was not numeric; refusing paid request.")
-          print("Quoted cost:", cost)
+          print("Quoted full-walk cost:", cost)
           ceiling = 422
           if cost < 0 or cost > ceiling:
               raise SystemExit(f"Quoted cost {cost} exceeds authorized ceiling {ceiling}; no odds request made.")
 
-          # Exactly one raw request: deliberately no cursor/pagination.
-          raw_status, payload = get(common)
-          print("Odds HTTP status:", raw_status)
-          if not isinstance(payload, dict):
-              raise SystemExit("Unexpected odds response format.")
+          events = {}
+          cursors = set()
+          cursor = None
+          first_payload = None
+          pages = 0
+          reported_total = None
+          raw_events_seen = 0
+          while True:
+              page_params = dict(common)
+              if cursor:
+                  if cursor in cursors:
+                      raise SystemExit("OddsRelay repeated a pagination cursor; refusing an incomplete snapshot.")
+                  cursors.add(cursor)
+                  page_params["cursor"] = cursor
+              raw_status, payload, response_headers = get(page_params)
+              if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+                  raise SystemExit("Unexpected OddsRelay page structure.")
+              if first_payload is None:
+                  first_payload = payload
+                  meta = payload.get("meta", {})
+                  reported_total = meta.get("total") if isinstance(meta, dict) else None
+              pages += 1
+              if pages > 30:
+                  raise SystemExit("Pagination exceeded the 30-page safety limit.")
+              raw_events_seen += len(payload["data"])
+              for event in payload["data"]:
+                  event_id = event.get("id")
+                  if not event_id:
+                      raise SystemExit("OddsRelay returned an event without an ID; refusing to publish.")
+                  events[str(event_id)] = event
+              print(
+                  f"Page {pages}: {len(payload['data'])} events; "
+                  f"HTTP {raw_status}; token cost {response_headers.get('X-Tokens-Cost', 'not reported')}"
+              )
+              meta = payload.get("meta", {})
+              next_cursor = meta.get("next_cursor") if isinstance(meta, dict) else None
+              if not next_cursor:
+                  break
+              cursor = str(next_cursor)
+
+          if not isinstance(reported_total, int):
+              raise SystemExit("First page did not report an integer meta.total; completeness cannot be verified.")
+          if len(events) != reported_total:
+              raise SystemExit(
+                  f"Pagination incomplete or feed changed during retrieval: "
+                  f"{len(events)} unique event IDs versus provider total {reported_total}. "
+                  "No artifact will be published; rerun from the first page."
+              )
+
+          first_payload["data"] = list(events.values())
+          first_payload.setdefault("meta", {})["next_cursor"] = None
+          first_payload["meta"]["imported_event_count"] = len(events)
+          first_payload["meta"]["pages_fetched"] = pages
+          first_payload["meta"]["duplicate_event_ids_removed"] = raw_events_seen - len(events)
           os.makedirs("oddsrelay", exist_ok=True)
           with open("oddsrelay/international_soccer_odds.json", "w", encoding="utf-8") as f:
-              json.dump(payload, f, ensure_ascii=False, indent=2)
-          data = payload.get("data", [])
+              json.dump(first_payload, f, ensure_ascii=False, indent=2)
           bookmakers, markets = set(), set()
-          for event in data if isinstance(data, list) else []:
+          for event in first_payload["data"]:
               for book in event.get("bookmakers", []) or []:
                   if book.get("key"): bookmakers.add(book["key"])
                   for market in book.get("markets", []) or []:
                       if market.get("key"): markets.add(market["key"])
-          print("Events returned on this single page:", len(data) if isinstance(data, list) else 0)
+          print("Unique events fetched:", len(events))
+          print("Provider total:", reported_total)
+          print("Pages fetched:", pages)
+          print("Duplicate event IDs removed:", raw_events_seen - len(events))
           print("Bookmakers represented:", ", ".join(sorted(bookmakers)) or "none")
           print("Markets represented:", ", ".join(sorted(markets)) or "none")
-          print("Saved raw response to oddsrelay/international_soccer_odds.json")
-          print("No pagination or second paid odds request was made.")
+          print("Saved complete raw response to oddsrelay/international_soccer_odds.json")
           PY
 
-      - name: Upload one-page odds response
+      - name: Upload complete paginated odds response
         uses: actions/upload-artifact@v4
         with:
           name: jaminbi-international-soccer-odds-one-page
