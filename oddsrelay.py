@@ -55,18 +55,45 @@ class OddsRelayClient:
             return set(markets.keys())
         return {item if isinstance(item, str) else item.get("key") for item in markets if item}
 
-    def quote_cost(self, markets: list[str] | None = None) -> dict:
-        params = {"region": self.region, "sports": "soccer", "quote": "true"}
-        if markets:
-            params["markets"] = ",".join(markets)
-        return self._get("/v2/odds/raw", params)
+    @staticmethod
+    def _csv_filter(values: list[str] | None, label: str) -> str | None:
+        if values is None:
+            return None
+        cleaned = list(dict.fromkeys(str(value).strip() for value in values if str(value).strip()))
+        if not cleaned:
+            raise ValueError(f"{label} must contain at least one non-empty key")
+        return ",".join(cleaned)
 
-    def fetch_raw(self, markets: list[str] | None = None, *, allow_token_spend: bool = False) -> list[dict]:
-        if not allow_token_spend:
-            raise PermissionError("Paid OddsRelay fetch blocked. Review quote_cost() then explicitly set allow_token_spend=True.")
+    def _odds_params(
+        self, markets: list[str] | None = None, bookmakers: list[str] | None = None,
+        *, quote: bool = False,
+    ) -> dict:
         params = {"region": self.region, "sports": "soccer"}
-        if markets:
-            params["markets"] = ",".join(markets)
+        market_filter = self._csv_filter(markets, "markets")
+        bookmaker_filter = self._csv_filter(bookmakers, "bookmakers")
+        if market_filter:
+            params["markets"] = market_filter
+        if bookmaker_filter:
+            params["bookmakers"] = bookmaker_filter
+        if quote:
+            params["quote"] = "true"
+        return params
+
+    def quote_cost(
+        self, markets: list[str] | None = None, bookmakers: list[str] | None = None
+    ) -> dict:
+        """Get a quote for exactly the requested markets/bookmakers; fetch no odds."""
+        return self._get(
+            "/v2/odds/raw", self._odds_params(markets, bookmakers, quote=True)
+        )
+
+    def fetch_raw(
+        self, markets: list[str] | None = None, *,
+        bookmakers: list[str] | None = None, allow_token_spend: bool = False
+    ) -> list[dict]:
+        if not allow_token_spend:
+            raise PermissionError("Paid OddsRelay fetch blocked. Review quote_cost() for the same markets/bookmakers, then explicitly set allow_token_spend=True.")
+        params = self._odds_params(markets, bookmakers)
         events, cursor = {}, None
         while True:
             page_params = dict(params)
