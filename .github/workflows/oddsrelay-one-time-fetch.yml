@@ -59,8 +59,10 @@ jobs:
           if cost < 0 or cost > ceiling:
               raise SystemExit(f"Quoted cost {cost} exceeds authorized ceiling {ceiling}; no odds request made.")
 
+          import math
           events = {}
           cursors = set()
+          actual_cost_total = 0.0
           cursor = None
           first_payload = None
           pages = 0
@@ -74,6 +76,25 @@ jobs:
                   cursors.add(cursor)
                   page_params["cursor"] = cursor
               raw_status, payload, response_headers = get(page_params)
+              reported_page_cost = response_headers.get("X-Tokens-Cost")
+              if reported_page_cost is None:
+                  raise SystemExit(
+                      "OddsRelay page omitted X-Tokens-Cost; cumulative spend cannot be verified. "
+                      "Stopping before another page and refusing to publish an artifact."
+                  )
+              try:
+                  page_cost = float(reported_page_cost)
+              except (TypeError, ValueError):
+                  raise SystemExit("OddsRelay X-Tokens-Cost was not numeric; refusing to continue.")
+              if not math.isfinite(page_cost) or page_cost < 0:
+                  raise SystemExit("OddsRelay X-Tokens-Cost was invalid; refusing to continue.")
+              actual_cost_total += page_cost
+              print(f"Observed cumulative page cost: {actual_cost_total:g}/{ceiling}")
+              if actual_cost_total > ceiling:
+                  raise SystemExit(
+                      f"Observed cumulative page cost {actual_cost_total:g} exceeds ceiling {ceiling}; "
+                      "stopping immediately and refusing to publish an artifact."
+                  )
               if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
                   raise SystemExit("Unexpected OddsRelay page structure.")
               if first_payload is None:
@@ -91,7 +112,7 @@ jobs:
                   events[str(event_id)] = event
               print(
                   f"Page {pages}: {len(payload['data'])} events; "
-                  f"HTTP {raw_status}; token cost {response_headers.get('X-Tokens-Cost', 'not reported')}"
+                  f"HTTP {raw_status}; token cost {reported_page_cost}"
               )
               meta = payload.get("meta", {})
               next_cursor = meta.get("next_cursor") if isinstance(meta, dict) else None
@@ -108,6 +129,8 @@ jobs:
                   "No artifact will be published; rerun from the first page."
               )
 
+          first_payload["meta"]["observed_token_cost_total"] = actual_cost_total
+          first_payload["meta"]["token_cost_ceiling"] = ceiling
           first_payload["data"] = list(events.values())
           first_payload.setdefault("meta", {})["next_cursor"] = None
           first_payload["meta"]["imported_event_count"] = len(events)
