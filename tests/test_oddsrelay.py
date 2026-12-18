@@ -55,3 +55,59 @@ def test_paid_odds_fetch_requires_explicit_permission():
     client = OddsRelayClient(api_key="test-key")
     with pytest.raises(PermissionError):
         client.fetch_raw()
+
+
+class FakeResponse:
+    status_code = 200
+    text = ""
+
+    def json(self):
+        return {"data": [], "meta": {}}
+
+
+class FakeSession:
+    def __init__(self):
+        self.calls = []
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        self.calls.append({"url": url, "params": params, "headers": headers, "timeout": timeout})
+        return FakeResponse()
+
+
+def test_quote_cost_passes_exact_bookmaker_and_market_filters():
+    session = FakeSession()
+    client = OddsRelayClient(api_key="test-key", session=session)
+    client.quote_cost(
+        markets=["h2h", "h2h"],
+        bookmakers=["bangbet_ug", "betpawa_ug", "bangbet_ug"],
+    )
+    assert session.calls[0]["params"] == {
+        "region": "ug",
+        "sports": "soccer",
+        "markets": "h2h",
+        "bookmakers": "bangbet_ug,betpawa_ug",
+        "quote": "true",
+    }
+
+
+def test_paid_fetch_uses_same_bookmaker_filter_after_explicit_permission():
+    session = FakeSession()
+    client = OddsRelayClient(api_key="test-key", session=session)
+    assert client.fetch_raw(
+        markets=["h2h"],
+        bookmakers=["bangbet_ug", "kbet_ug"],
+        allow_token_spend=True,
+    ) == []
+    assert session.calls[0]["params"] == {
+        "region": "ug",
+        "sports": "soccer",
+        "markets": "h2h",
+        "bookmakers": "bangbet_ug,kbet_ug",
+    }
+
+
+@pytest.mark.parametrize("markets,bookmakers", [([], ["bangbet_ug"]), (["h2h"], [])])
+def test_empty_explicit_filters_are_rejected(markets, bookmakers):
+    client = OddsRelayClient(api_key="test-key", session=FakeSession())
+    with pytest.raises(ValueError):
+        client.quote_cost(markets=markets, bookmakers=bookmakers)
