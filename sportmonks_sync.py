@@ -1,4 +1,4 @@
-"""Sync verified SportMonks V3 fixtures into JAMINBI, excluding Uganda domestic leagues."""
+"""Sync verified SportMonks V3 fixtures; retain IDs for team-statistics enrichment."""
 from __future__ import annotations
 
 import csv
@@ -14,20 +14,25 @@ import requests
 API_ROOT = "https://api.sportmonks.com/v3/football"
 EAT = ZoneInfo("Africa/Kampala")
 OUTPUT = Path("data/fixtures.csv")
-FIELDS = ["fixture_id", "competition", "competition_country", "date", "kickoff_eat", "home_team", "away_team", "status", "source"]
+FIELDS = [
+    "fixture_id", "season_id", "competition", "competition_country",
+    "date", "kickoff_eat", "home_team_id", "home_team", "away_team_id",
+    "away_team", "status", "source",
+]
 EXCLUDED_COMPETITION_COUNTRIES = {"uganda"}
 
 
-def participant_names(fixture: dict) -> tuple[str, str]:
+def participant_details(fixture: dict) -> tuple[str, str, str, str]:
     participants = fixture.get("participants") or []
-    names = {"home": "", "away": ""}
+    found = {"home": ("", ""), "away": ("", "")}
     for participant in participants:
         meta = participant.get("meta") or {}
         side = str(meta.get("location") or participant.get("location") or "").lower()
-        name = participant.get("name")
-        if side in names and name:
-            names[side] = str(name).strip()
-    return names["home"], names["away"]
+        name = str(participant.get("name") or "").strip()
+        team_id = str(participant.get("id") or "").strip()
+        if side in found and name and team_id:
+            found[side] = (team_id, name)
+    return found["home"][0], found["home"][1], found["away"][0], found["away"][1]
 
 
 def kickoff_values(fixture: dict) -> tuple[str, str]:
@@ -49,25 +54,29 @@ def normalize(fixture: dict) -> dict | None:
     league = fixture.get("league") or {}
     country = league.get("country") or {}
     country_name = str(country.get("name") or league.get("country_name") or "").strip()
-    # Fail closed: do not publish fixtures whose competition country cannot be verified.
     if not country_name or country_name.casefold() in EXCLUDED_COMPETITION_COUNTRIES:
         return None
 
-    home, away = participant_names(fixture)
-    if not fixture.get("id") or not home or not away:
-        raise ValueError(f"Fixture {fixture.get('id', 'unknown')} lacks an ID or both named participants")
+    home_id, home, away_id, away = participant_details(fixture)
+    if not fixture.get("id") or not all((home_id, home, away_id, away)):
+        raise ValueError(f"Fixture {fixture.get('id', 'unknown')} lacks an ID or verified participant IDs")
+    season_id = fixture.get("season_id")
+    if not season_id:
+        raise ValueError(f"Fixture {fixture.get('id')} lacks a season ID required for statistics linkage")
     state = fixture.get("state") or {}
     date_utc, kickoff_eat = kickoff_values(fixture)
-    status = state.get("short_name") or state.get("name") or "Unknown"
     return {
         "fixture_id": str(fixture["id"]),
+        "season_id": str(season_id),
         "competition": str(league.get("name") or "Competition not supplied"),
-        "competition_country": country_name or "Not supplied",
+        "competition_country": country_name,
         "date": date_utc,
         "kickoff_eat": kickoff_eat,
+        "home_team_id": home_id,
         "home_team": home,
+        "away_team_id": away_id,
         "away_team": away,
-        "status": str(status),
+        "status": str(state.get("short_name") or state.get("name") or "Unknown"),
         "source": "SportMonks V3",
     }
 
@@ -132,6 +141,7 @@ def main() -> int:
     write_csv(rows)
     print(f"Saved {len(rows)} verified non-Uganda fixtures to {OUTPUT}.")
     print(f"Excluded {excluded} fixtures from Uganda domestic competitions.")
+    print("Team and season IDs retained for subsequent statistics enrichment.")
     print("Bookmaker region configuration is unchanged; Uganda bookmakers remain permitted.")
     return 0
 
