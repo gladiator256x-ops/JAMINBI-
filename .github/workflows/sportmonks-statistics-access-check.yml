@@ -1,0 +1,75 @@
+name: JAMINBI SportMonks team-statistics access check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-team-statistics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install "requests>=2.31,<3"
+      - name: Probe one team's season statistics
+        env:
+          SPORTMONKS_API_KEY: ${{ secrets.SPORTMONKS_API_KEY }}
+        run: |
+          python - <<'PY'
+          import csv
+          import os
+          import sys
+          import requests
+
+          with open("data/fixtures.csv", newline="", encoding="utf-8") as handle:
+              row = next(csv.DictReader(handle), None)
+          if not row:
+              raise SystemExit("No fixture row available for the statistics access check.")
+
+          team_id = row["home_team_id"]
+          season_id = row["season_id"]
+          token = os.getenv("SPORTMONKS_API_KEY", "").strip()
+          if not token:
+              raise SystemExit("SPORTMONKS_API_KEY is not configured.")
+
+          url = f"https://api.sportmonks.com/v3/football/teams/{team_id}"
+          params = {
+              "api_token": token,
+              "include": "statistics.details.type",
+              "filters": f"teamStatisticSeasons:{season_id}",
+          }
+          response = requests.get(url, params=params, timeout=30)
+          print(f"Probe fixture: {row['home_team']} ({team_id}), season {season_id}")
+          print(f"HTTP status: {response.status_code}")
+          try:
+              payload = response.json()
+          except ValueError:
+              raise SystemExit("SportMonks returned a non-JSON response; access is unverified.")
+
+          if response.status_code != 200 or payload.get("errors"):
+              print("Team-statistics access is unavailable or returned an API error.")
+              print(f"API error fields present: {bool(payload.get('errors'))}")
+              raise SystemExit(1)
+
+          team = payload.get("data") or {}
+          stats = team.get("statistics")
+          if stats is None:
+              print("Request succeeded, but no statistics field was returned for this team/season.")
+              raise SystemExit(2)
+          count = len(stats) if isinstance(stats, list) else 1
+          detail_count = sum(
+              len(item.get("details") or [])
+              for item in stats
+              if isinstance(item, dict)
+          ) if isinstance(stats, list) else 0
+          print(f"Statistics records returned: {count}")
+          print(f"Statistic detail rows returned: {detail_count}")
+          print("Team-statistics endpoint is accessible; inspect coverage before using values.")
+          PY
