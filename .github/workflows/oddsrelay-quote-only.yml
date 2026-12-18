@@ -1,0 +1,70 @@
+name: JAMINBI OddsRelay quote-only preflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      markets:
+        description: "Comma-separated markets to price (start with h2h)"
+        required: true
+        default: "h2h"
+        type: string
+      bookmakers:
+        description: "Comma-separated OddsRelay bookmaker keys"
+        required: true
+        default: "bangbet_ug,betpawa_ug,kbet_ug"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  quote-only:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request a free quote only — no odds data is fetched
+        env:
+          ODDSRELAY_KEY: ${{ secrets.ODDSRELAY_KEY }}
+          MARKETS: ${{ inputs.markets }}
+          BOOKMAKERS: ${{ inputs.bookmakers }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ODDSRELAY_KEY:-}" ]; then
+            echo "::error::ODDSRELAY_KEY repository secret is missing."
+            exit 1
+          fi
+          python - <<'PY'
+          import json, os, urllib.parse, urllib.request, urllib.error
+          params = {
+              "region": "ug",
+              "sports": "soccer",
+              "markets": os.environ["MARKETS"].strip(),
+              "bookmakers": os.environ["BOOKMAKERS"].strip(),
+              "quote": "true",
+          }
+          if not params["markets"] or not params["bookmakers"]:
+              raise SystemExit("Markets and bookmakers must both be specified.")
+          url = "https://api.oddsrelay.io/v2/odds/raw?" + urllib.parse.urlencode(params)
+          request = urllib.request.Request(
+              url,
+              headers={
+                  "Accept": "application/json",
+                  "Authorization": "Bearer " + os.environ["ODDSRELAY_KEY"],
+              },
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  quote = json.loads(response.read().decode("utf-8"))
+          except urllib.error.HTTPError as exc:
+              print("OddsRelay quote HTTP error:", exc.code)
+              print(exc.read(1000).decode("utf-8", "replace"))
+              raise SystemExit(1)
+          if not isinstance(quote, dict) or "cost" not in quote:
+              raise SystemExit("Quote response did not include a cost.")
+          print("QUOTE ONLY — no paid odds request was made.")
+          print("Region: ug (bookmaker region; domestic Uganda competitions remain excluded downstream)")
+          print("Markets:", params["markets"])
+          print("Bookmakers:", params["bookmakers"])
+          print("Quoted full-walk cost:", quote["cost"])
+          print("Remaining balance:", quote.get("remaining", "not supplied"))
+          print("Rate card:", quote.get("rate_card", "not supplied"))
+          PY
