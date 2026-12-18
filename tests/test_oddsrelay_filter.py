@@ -19,6 +19,10 @@ def test_uganda_domestic_competition_is_excluded_by_competition_metadata():
     assert is_uganda_domestic(event(competition={"country": {"name": "Uganda"}}))
 
 
+def test_uganda_country_code_is_excluded():
+    assert is_uganda_domestic(event(country_code="UGA"))
+
+
 def test_uganda_domestic_competition_is_excluded_by_competition_identifier():
     assert is_uganda_domestic(event(competition_key="soccer_uganda_premier_league"))
 
