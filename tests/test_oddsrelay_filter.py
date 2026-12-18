@@ -1,4 +1,9 @@
-from oddsrelay_filter import filter_eligible_events, is_uganda_domestic
+from oddsrelay_filter import (
+    filter_eligible_events,
+    is_uganda_domestic,
+    validate_complete_feed,
+)
+import pytest
 
 
 def event(**overrides):
@@ -70,3 +75,58 @@ def test_all_bookmaker_quotes_are_preserved_for_international_event():
     assert len(kept) == 1
     assert kept[0]["bookmakers"] == quotes
     assert removed == {"simulated": 0, "uganda_domestic": 0}
+
+
+def complete_payload():
+    return {
+        "meta": {
+            "total": 1,
+            "next_cursor": None,
+            "pages_fetched": 1,
+            "imported_event_count": 1,
+            "observed_token_cost_total": 100,
+            "token_cost_ceiling": 422,
+        },
+        "data": [event()],
+    }
+
+
+def test_complete_feed_with_cost_accounting_is_accepted():
+    validate_complete_feed(complete_payload())
+
+
+def test_partial_feed_is_rejected_when_provider_total_is_larger():
+    payload = complete_payload()
+    payload["meta"]["total"] = 1196
+    with pytest.raises(ValueError, match="incomplete"):
+        validate_complete_feed(payload)
+
+
+def test_feed_with_remaining_cursor_is_rejected():
+    payload = complete_payload()
+    payload["meta"]["next_cursor"] = "cursor-next"
+    with pytest.raises(ValueError, match="pagination cursor"):
+        validate_complete_feed(payload)
+
+
+def test_feed_over_token_ceiling_is_rejected():
+    payload = complete_payload()
+    payload["meta"]["observed_token_cost_total"] = 423
+    with pytest.raises(ValueError, match="exceeds"):
+        validate_complete_feed(payload)
+
+
+def test_feed_missing_cost_accounting_is_rejected():
+    payload = complete_payload()
+    del payload["meta"]["observed_token_cost_total"]
+    with pytest.raises(ValueError, match="accounting"):
+        validate_complete_feed(payload)
+
+
+def test_feed_with_duplicate_event_ids_is_rejected():
+    payload = complete_payload()
+    payload["data"].append(event(id="event-1"))
+    payload["meta"]["total"] = 2
+    payload["meta"]["imported_event_count"] = 2
+    with pytest.raises(ValueError, match="duplicate"):
+        validate_complete_feed(payload)
