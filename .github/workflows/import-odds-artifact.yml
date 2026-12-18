@@ -57,7 +57,7 @@ jobs:
 
           destination = Path("oddsrelay/international_soccer_odds.json")
           destination.parent.mkdir(parents=True, exist_ok=True)
-          destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          destination.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print(f"Validated {len(kept)} eligible events.")
           print(f"Removed {removed['simulated']} simulated events and {removed['uganda_domestic']} Uganda domestic events.")
           print("Bookmaker keys and regions are not used for country filtering; Uganda-region bookmakers remain eligible.")
