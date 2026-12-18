@@ -37,6 +37,27 @@ def load_fixtures():
     except (OSError, csv.Error, UnicodeError) as exc:
         return [], f"Could not read fixture data: {exc}"
 
+def load_odds_feed_status():
+    """Return truthful metadata for the locally imported odds snapshot."""
+    if not ODDS_CACHE_FILE.exists():
+        return None
+    try:
+        with ODDS_CACHE_FILE.open(encoding="utf-8") as f:
+            payload = json.load(f)
+        if not isinstance(payload, dict):
+            return None
+        meta = payload.get("meta", {})
+        if not isinstance(meta, dict):
+            return None
+        return {
+            "imported": meta.get("imported_event_count", len(payload.get("data", []))),
+            "provider_total": meta.get("total"),
+            "processed_at": meta.get("processed_at"),
+            "has_more": bool(meta.get("next_cursor")),
+        }
+    except (OSError, UnicodeError, json.JSONDecodeError, TypeError, ValueError):
+        return None
+
 def load_matched_odds(fixture):
     """Read an optional local OddsRelay cache; never makes a network request."""
     if not ODDS_CACHE_FILE.exists():
@@ -107,6 +128,21 @@ d.metric("Live Matches", len(live))
 
 st.subheader("Fixtures")
 st.caption("Main match selector · Today's and upcoming matches appear here when verified fixture data is connected.")
+
+feed_status = load_odds_feed_status()
+if feed_status:
+    imported = feed_status.get("imported")
+    provider_total = feed_status.get("provider_total")
+    if feed_status.get("has_more") and isinstance(imported, int) and isinstance(provider_total, int):
+        st.warning(
+            f"PARTIAL ODDS FEED — {imported:,} eligible events imported from one page; "
+            f"the provider reports {provider_total:,} total events. More pages are available "
+            "but have not been fetched. Prices shown below are limited to this snapshot."
+        )
+    elif isinstance(imported, int):
+        st.info(f"ODDS SNAPSHOT — {imported:,} eligible events are stored locally.")
+    if feed_status.get("processed_at"):
+        st.caption(f"Odds snapshot processed: {feed_status['processed_at']} (UTC).")
 if load_error:
     st.info(load_error)
 if not fixtures:
