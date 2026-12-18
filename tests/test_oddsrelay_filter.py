@@ -49,3 +49,24 @@ def test_simulated_events_are_excluded():
 
 def test_unknown_country_is_not_inferred_from_bookmaker_region():
     assert not is_uganda_domestic(event())
+
+
+def test_nested_league_country_iso_code_excludes_uganda_domestic_event():
+    assert is_uganda_domestic(event(league={"country": {"iso2": "UG"}}))
+
+
+def test_top_level_country_name_excludes_uganda_domestic_event():
+    assert is_uganda_domestic(event(country_name="Uganda"))
+
+
+def test_all_bookmaker_quotes_are_preserved_for_international_event():
+    quotes = [
+        {"key": "bangbet_ug", "title": "BangBet Uganda", "region": "ug", "markets": [{"key": "h2h"}]},
+        {"key": "betika_ug", "title": "Betika Uganda", "region": "ug", "markets": [{"key": "h2h"}]},
+        {"key": "global_book", "title": "Global Book", "region": "eu", "markets": [{"key": "h2h"}]},
+    ]
+    original = event(bookmakers=quotes)
+    kept, removed = filter_eligible_events([original])
+    assert len(kept) == 1
+    assert kept[0]["bookmakers"] == quotes
+    assert removed == {"simulated": 0, "uganda_domestic": 0}
