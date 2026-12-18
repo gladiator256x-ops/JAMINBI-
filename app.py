@@ -63,9 +63,6 @@ def load_odds_feed_status():
         meta = payload.get("meta", {})
         if not isinstance(meta, dict):
             return None
-        meta = payload.get("meta", {})
-        if not isinstance(meta, dict):
-            return None
         return {
             "imported": meta.get("imported_event_count", len(payload.get("data", []))),
             "provider_total": meta.get("total"),
