@@ -1,5 +1,5 @@
 fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_id,home_team,away_team_id,away_team,status,source
-19735080,28321,Bundesliga,Germany,2026-12-18T19:30:00+00:00,2026-12-18T22:30:00+03:00,503,FC Bayern München,82,Werder Bremen,NS,SportMonks V3
+19735080,28321,Bundesliga,Germany,2026-12-18T19:30:00+00:00,2026-12-18T22:30:00+03:00,503,FC Bayern München,82,Werder Bremen,FT,SportMonks V3
 19722051,28083,Premier League,England,2026-12-19T12:30:00+00:00,2026-12-19T15:30:00+03:00,236,Brentford,20,Newcastle United,NS,SportMonks V3
 19735072,28321,Bundesliga,Germany,2026-12-19T14:30:00+00:00,2026-12-19T17:30:00+03:00,3588,Elversberg,2708,Hamburger SV,NS,SportMonks V3
 19735075,28321,Bundesliga,Germany,2026-12-19T14:30:00+00:00,2026-12-19T17:30:00+03:00,794,FSV Mainz 05,3320,FC Köln,NS,SportMonks V3
@@ -57,3 +57,14 @@ fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_
 19722027,28083,Premier League,England,2026-12-30T20:15:00+00:00,2026-12-30T23:15:00+03:00,116,Ipswich Town,18,Chelsea,NS,SportMonks V3
 19722033,28083,Premier League,England,2026-12-30T20:15:00+00:00,2026-12-30T23:15:00+03:00,15,Aston Villa,8,Liverpool,NS,SportMonks V3
 19722018,28083,Premier League,England,2027-01-01T20:00:00+00:00,2027-01-01T23:00:00+03:00,71,Leeds United,13,Everton,NS,SportMonks V3
+19722020,28083,Premier League,England,2027-01-02T12:30:00+00:00,2027-01-02T15:30:00+03:00,78,Brighton & Hove Albion,14,Manchester United,NS,SportMonks V3
+19722697,28275,Premiership,Scotland,2027-01-02T12:30:00+00:00,2027-01-02T15:30:00+03:00,284,Dundee,282,Dundee United,NS,SportMonks V3
+19722014,28083,Premier League,England,2027-01-02T15:00:00+00:00,2027-01-02T18:00:00+03:00,3,Sunderland,22,Hull City,NS,SportMonks V3
+19722015,28083,Premier League,England,2027-01-02T15:00:00+00:00,2027-01-02T18:00:00+03:00,63,Nottingham Forest,11,Fulham,NS,SportMonks V3
+19722017,28083,Premier League,England,2027-01-02T15:00:00+00:00,2027-01-02T18:00:00+03:00,8,Liverpool,117,Coventry City,NS,SportMonks V3
+19722021,28083,Premier League,England,2027-01-02T15:00:00+00:00,2027-01-02T18:00:00+03:00,236,Brentford,51,Crystal Palace,NS,SportMonks V3
+19722022,28083,Premier League,England,2027-01-02T15:00:00+00:00,2027-01-02T18:00:00+03:00,19,Arsenal,116,Ipswich Town,NS,SportMonks V3
+19722694,28275,Premiership,Scotland,2027-01-02T15:00:00+00:00,2027-01-02T18:00:00+03:00,309,Motherwell,734,St. Johnstone,NS,SportMonks V3
+19722695,28275,Premiership,Scotland,2027-01-02T15:00:00+00:00,2027-01-02T18:00:00+03:00,314,Hearts,180,Kilmarnock,NS,SportMonks V3
+19722696,28275,Premiership,Scotland,2027-01-02T15:00:00+00:00,2027-01-02T18:00:00+03:00,770,Falkirk,66,Hibernian,NS,SportMonks V3
+19722023,28083,Premier League,England,2027-01-02T17:30:00+00:00,2027-01-02T20:30:00+03:00,52,AFC Bournemouth,15,Aston Villa,NS,SportMonks V3
