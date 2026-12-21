@@ -1,5 +1,4 @@
 fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_id,home_team,away_team_id,away_team,status,source
-19735080,28321,Bundesliga,Germany,2026-12-18T19:30:00+00:00,2026-12-18T22:30:00+03:00,503,FC Bayern München,82,Werder Bremen,FT,SportMonks V3
 19722051,28083,Premier League,England,2026-12-19T12:30:00+00:00,2026-12-19T15:30:00+03:00,236,Brentford,20,Newcastle United,FT,SportMonks V3
 19735072,28321,Bundesliga,Germany,2026-12-19T14:30:00+00:00,2026-12-19T17:30:00+03:00,3588,Elversberg,2708,Hamburger SV,FT,SportMonks V3
 19735075,28321,Bundesliga,Germany,2026-12-19T14:30:00+00:00,2026-12-19T17:30:00+03:00,794,FSV Mainz 05,3320,FC Köln,FT,SportMonks V3
@@ -14,15 +13,15 @@ fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_
 19722714,28275,Premiership,Scotland,2026-12-19T15:00:00+00:00,2026-12-19T18:00:00+03:00,282,Dundee United,180,Kilmarnock,FT,SportMonks V3
 19722047,28083,Premier League,England,2026-12-19T17:30:00+00:00,2026-12-19T20:30:00+03:00,8,Liverpool,6,Tottenham Hotspur,FT,SportMonks V3
 19735079,28321,Bundesliga,Germany,2026-12-19T17:30:00+00:00,2026-12-19T20:30:00+03:00,277,RB Leipzig,68,Borussia Dortmund,FT,SportMonks V3
-19722715,28275,Premiership,Scotland,2026-12-20T12:00:00+00:00,2026-12-20T15:00:00+03:00,273,Aberdeen,53,Celtic,NS,SportMonks V3
-19722044,28083,Premier League,England,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,3,Sunderland,51,Crystal Palace,NS,SportMonks V3
-19722045,28083,Premier League,England,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,63,Nottingham Forest,13,Everton,NS,SportMonks V3
-19722050,28083,Premier League,England,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,78,Brighton & Hove Albion,116,Ipswich Town,NS,SportMonks V3
-19722711,28275,Premiership,Scotland,2026-12-20T14:30:00+00:00,2026-12-20T17:30:00+03:00,62,Rangers,314,Hearts,NS,SportMonks V3
-19735077,28321,Bundesliga,Germany,2026-12-20T14:30:00+00:00,2026-12-20T17:30:00+03:00,3543,SC Freiburg,3319,VfB Stuttgart,NS,SportMonks V3
-19722052,28083,Premier League,England,2026-12-20T16:30:00+00:00,2026-12-20T19:30:00+03:00,19,Arsenal,14,Manchester United,NS,SportMonks V3
-19735074,28321,Bundesliga,Germany,2026-12-20T16:30:00+00:00,2026-12-20T19:30:00+03:00,1079,FC Union Berlin,2726,TSG Hoffenheim,NS,SportMonks V3
-19735073,28321,Bundesliga,Germany,2026-12-20T18:30:00+00:00,2026-12-20T21:30:00+03:00,67,Schalke 04,683,Borussia Mönchengladbach,NS,SportMonks V3
+19722715,28275,Premiership,Scotland,2026-12-20T12:00:00+00:00,2026-12-20T15:00:00+03:00,273,Aberdeen,53,Celtic,FT,SportMonks V3
+19722044,28083,Premier League,England,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,3,Sunderland,51,Crystal Palace,FT,SportMonks V3
+19722045,28083,Premier League,England,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,63,Nottingham Forest,13,Everton,FT,SportMonks V3
+19722050,28083,Premier League,England,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,78,Brighton & Hove Albion,116,Ipswich Town,FT,SportMonks V3
+19722711,28275,Premiership,Scotland,2026-12-20T14:30:00+00:00,2026-12-20T17:30:00+03:00,62,Rangers,314,Hearts,FT,SportMonks V3
+19735077,28321,Bundesliga,Germany,2026-12-20T14:30:00+00:00,2026-12-20T17:30:00+03:00,3543,SC Freiburg,3319,VfB Stuttgart,FT,SportMonks V3
+19722052,28083,Premier League,England,2026-12-20T16:30:00+00:00,2026-12-20T19:30:00+03:00,19,Arsenal,14,Manchester United,FT,SportMonks V3
+19735074,28321,Bundesliga,Germany,2026-12-20T16:30:00+00:00,2026-12-20T19:30:00+03:00,1079,FC Union Berlin,2726,TSG Hoffenheim,FT,SportMonks V3
+19735073,28321,Bundesliga,Germany,2026-12-20T18:30:00+00:00,2026-12-20T21:30:00+03:00,67,Schalke 04,683,Borussia Mönchengladbach,FT,SportMonks V3
 19722049,28083,Premier League,England,2026-12-21T20:00:00+00:00,2026-12-21T23:00:00+03:00,18,Chelsea,15,Aston Villa,NS,SportMonks V3
 19722043,28083,Premier League,England,2026-12-26T12:30:00+00:00,2026-12-26T15:30:00+03:00,15,Aston Villa,71,Leeds United,NS,SportMonks V3
 19722034,28083,Premier League,England,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,6,Tottenham Hotspur,52,AFC Bournemouth,NS,SportMonks V3
