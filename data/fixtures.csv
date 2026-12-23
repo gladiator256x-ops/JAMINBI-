@@ -1,13 +1,4 @@
 fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_id,home_team,away_team_id,away_team,status,source
-19722715,28275,Premiership,Scotland,2026-12-20T12:00:00+00:00,2026-12-20T15:00:00+03:00,273,Aberdeen,53,Celtic,FT,SportMonks V3
-19722044,28083,Premier League,England,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,3,Sunderland,51,Crystal Palace,FT,SportMonks V3
-19722045,28083,Premier League,England,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,63,Nottingham Forest,13,Everton,FT,SportMonks V3
-19722050,28083,Premier League,England,2026-12-20T14:00:00+00:00,2026-12-20T17:00:00+03:00,78,Brighton & Hove Albion,116,Ipswich Town,FT,SportMonks V3
-19722711,28275,Premiership,Scotland,2026-12-20T14:30:00+00:00,2026-12-20T17:30:00+03:00,62,Rangers,314,Hearts,FT,SportMonks V3
-19735077,28321,Bundesliga,Germany,2026-12-20T14:30:00+00:00,2026-12-20T17:30:00+03:00,3543,SC Freiburg,3319,VfB Stuttgart,FT,SportMonks V3
-19722052,28083,Premier League,England,2026-12-20T16:30:00+00:00,2026-12-20T19:30:00+03:00,19,Arsenal,14,Manchester United,FT,SportMonks V3
-19735074,28321,Bundesliga,Germany,2026-12-20T16:30:00+00:00,2026-12-20T19:30:00+03:00,1079,FC Union Berlin,2726,TSG Hoffenheim,FT,SportMonks V3
-19735073,28321,Bundesliga,Germany,2026-12-20T18:30:00+00:00,2026-12-20T21:30:00+03:00,67,Schalke 04,683,Borussia Mönchengladbach,FT,SportMonks V3
 19722049,28083,Premier League,England,2026-12-21T20:00:00+00:00,2026-12-21T23:00:00+03:00,18,Chelsea,15,Aston Villa,FT,SportMonks V3
 19722043,28083,Premier League,England,2026-12-26T12:30:00+00:00,2026-12-26T15:30:00+03:00,15,Aston Villa,71,Leeds United,NS,SportMonks V3
 19722034,28083,Premier League,England,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,6,Tottenham Hotspur,52,AFC Bournemouth,NS,SportMonks V3
@@ -62,3 +53,7 @@ fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_
 19722012,28083,Premier League,England,2027-01-05T19:30:00+00:00,2027-01-05T22:30:00+03:00,78,Brighton & Hove Albion,52,AFC Bournemouth,NS,SportMonks V3
 19722013,28083,Premier League,England,2027-01-05T19:30:00+00:00,2027-01-05T22:30:00+03:00,19,Arsenal,236,Brentford,NS,SportMonks V3
 19722004,28083,Premier League,England,2027-01-05T20:15:00+00:00,2027-01-05T23:15:00+03:00,3,Sunderland,8,Liverpool,NS,SportMonks V3
+19722008,28083,Premier League,England,2027-01-06T19:30:00+00:00,2027-01-06T22:30:00+03:00,116,Ipswich Town,117,Coventry City,NS,SportMonks V3
+19722009,28083,Premier League,England,2027-01-06T19:30:00+00:00,2027-01-06T22:30:00+03:00,11,Fulham,6,Tottenham Hotspur,NS,SportMonks V3
+19722011,28083,Premier League,England,2027-01-06T19:30:00+00:00,2027-01-06T22:30:00+03:00,51,Crystal Palace,18,Chelsea,NS,SportMonks V3
+19722007,28083,Premier League,England,2027-01-06T20:15:00+00:00,2027-01-06T23:15:00+03:00,71,Leeds United,9,Manchester City,NS,SportMonks V3
