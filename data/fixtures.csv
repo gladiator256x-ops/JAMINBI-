@@ -1,5 +1,4 @@
 fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_id,home_team,away_team_id,away_team,status,source
-19722049,28083,Premier League,England,2026-12-21T20:00:00+00:00,2026-12-21T23:00:00+03:00,18,Chelsea,15,Aston Villa,FT,SportMonks V3
 19722043,28083,Premier League,England,2026-12-26T12:30:00+00:00,2026-12-26T15:30:00+03:00,15,Aston Villa,71,Leeds United,NS,SportMonks V3
 19722034,28083,Premier League,England,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,6,Tottenham Hotspur,52,AFC Bournemouth,NS,SportMonks V3
 19722037,28083,Premier League,England,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,116,Ipswich Town,236,Brentford,NS,SportMonks V3
@@ -57,3 +56,4 @@ fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_
 19722009,28083,Premier League,England,2027-01-06T19:30:00+00:00,2027-01-06T22:30:00+03:00,11,Fulham,6,Tottenham Hotspur,NS,SportMonks V3
 19722011,28083,Premier League,England,2027-01-06T19:30:00+00:00,2027-01-06T22:30:00+03:00,51,Crystal Palace,18,Chelsea,NS,SportMonks V3
 19722007,28083,Premier League,England,2027-01-06T20:15:00+00:00,2027-01-06T23:15:00+03:00,71,Leeds United,9,Manchester City,NS,SportMonks V3
+19722006,28083,Premier League,England,2027-01-07T20:00:00+00:00,2027-01-07T23:00:00+03:00,14,Manchester United,20,Newcastle United,NS,SportMonks V3
