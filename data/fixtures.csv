@@ -57,3 +57,4 @@ fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_
 19722011,28083,Premier League,England,2027-01-06T19:30:00+00:00,2027-01-06T22:30:00+03:00,51,Crystal Palace,18,Chelsea,NS,SportMonks V3
 19722007,28083,Premier League,England,2027-01-06T20:15:00+00:00,2027-01-06T23:15:00+03:00,71,Leeds United,9,Manchester City,NS,SportMonks V3
 19722006,28083,Premier League,England,2027-01-07T20:00:00+00:00,2027-01-07T23:00:00+03:00,14,Manchester United,20,Newcastle United,NS,SportMonks V3
+19735071,28321,Bundesliga,Germany,2027-01-08T19:30:00+00:00,2027-01-08T22:30:00+03:00,68,Borussia Dortmund,794,FSV Mainz 05,NS,SportMonks V3
