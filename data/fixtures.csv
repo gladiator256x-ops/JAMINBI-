@@ -58,3 +58,15 @@ fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_
 19722007,28083,Premier League,England,2027-01-06T20:15:00+00:00,2027-01-06T23:15:00+03:00,71,Leeds United,9,Manchester City,NS,SportMonks V3
 19722006,28083,Premier League,England,2027-01-07T20:00:00+00:00,2027-01-07T23:00:00+03:00,14,Manchester United,20,Newcastle United,NS,SportMonks V3
 19735071,28321,Bundesliga,Germany,2027-01-08T19:30:00+00:00,2027-01-08T22:30:00+03:00,68,Borussia Dortmund,794,FSV Mainz 05,NS,SportMonks V3
+19735063,28321,Bundesliga,Germany,2027-01-09T14:30:00+00:00,2027-01-09T17:30:00+03:00,2642,Paderborn,277,RB Leipzig,NS,SportMonks V3
+19735065,28321,Bundesliga,Germany,2027-01-09T14:30:00+00:00,2027-01-09T17:30:00+03:00,3320,FC Köln,3543,SC Freiburg,NS,SportMonks V3
+19735068,28321,Bundesliga,Germany,2027-01-09T14:30:00+00:00,2027-01-09T17:30:00+03:00,366,Eintracht Frankfurt,67,Schalke 04,NS,SportMonks V3
+19735069,28321,Bundesliga,Germany,2027-01-09T14:30:00+00:00,2027-01-09T17:30:00+03:00,2726,TSG Hoffenheim,3588,Elversberg,NS,SportMonks V3
+19735070,28321,Bundesliga,Germany,2027-01-09T14:30:00+00:00,2027-01-09T17:30:00+03:00,3319,VfB Stuttgart,90,FC Augsburg,NS,SportMonks V3
+19722686,28275,Premiership,Scotland,2027-01-09T15:00:00+00:00,2027-01-09T18:00:00+03:00,734,St. Johnstone,770,Falkirk,NS,SportMonks V3
+19722687,28275,Premiership,Scotland,2027-01-09T15:00:00+00:00,2027-01-09T18:00:00+03:00,180,Kilmarnock,496,St. Mirren,NS,SportMonks V3
+19722688,28275,Premiership,Scotland,2027-01-09T15:00:00+00:00,2027-01-09T18:00:00+03:00,66,Hibernian,309,Motherwell,NS,SportMonks V3
+19722690,28275,Premiership,Scotland,2027-01-09T15:00:00+00:00,2027-01-09T18:00:00+03:00,53,Celtic,284,Dundee,NS,SportMonks V3
+19722691,28275,Premiership,Scotland,2027-01-09T15:00:00+00:00,2027-01-09T18:00:00+03:00,273,Aberdeen,314,Hearts,NS,SportMonks V3
+19722689,28275,Premiership,Scotland,2027-01-09T17:30:00+00:00,2027-01-09T20:30:00+03:00,282,Dundee United,62,Rangers,NS,SportMonks V3
+19735067,28321,Bundesliga,Germany,2027-01-09T17:30:00+00:00,2027-01-09T20:30:00+03:00,683,Borussia Mönchengladbach,503,FC Bayern München,NS,SportMonks V3
