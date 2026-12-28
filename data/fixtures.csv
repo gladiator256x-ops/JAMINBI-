@@ -11,10 +11,10 @@ fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_
 19722038,28083,Premier League,England,2026-12-26T17:30:00+00:00,2026-12-26T20:30:00+03:00,22,Hull City,8,Liverpool,FT,SportMonks V3
 19722705,28275,Premiership,Scotland,2026-12-26T17:45:00+00:00,2026-12-26T20:45:00+03:00,180,Kilmarnock,62,Rangers,FT,SportMonks V3
 19722035,28083,Premier League,England,2026-12-26T20:00:00+00:00,2026-12-26T23:00:00+03:00,20,Newcastle United,9,Manchester City,FT,SportMonks V3
-19722706,28275,Premiership,Scotland,2026-12-27T12:00:00+00:00,2026-12-27T15:00:00+03:00,314,Hearts,66,Hibernian,NS,SportMonks V3
-19722042,28083,Premier League,England,2026-12-27T14:00:00+00:00,2026-12-27T17:00:00+03:00,117,Coventry City,18,Chelsea,NS,SportMonks V3
-19722036,28083,Premier League,England,2026-12-27T16:30:00+00:00,2026-12-27T19:30:00+03:00,14,Manchester United,63,Nottingham Forest,NS,SportMonks V3
-19722041,28083,Premier League,England,2026-12-27T19:00:00+00:00,2026-12-27T22:00:00+03:00,51,Crystal Palace,19,Arsenal,NS,SportMonks V3
+19722706,28275,Premiership,Scotland,2026-12-27T12:00:00+00:00,2026-12-27T15:00:00+03:00,314,Hearts,66,Hibernian,FT,SportMonks V3
+19722042,28083,Premier League,England,2026-12-27T14:00:00+00:00,2026-12-27T17:00:00+03:00,117,Coventry City,18,Chelsea,FT,SportMonks V3
+19722036,28083,Premier League,England,2026-12-27T16:30:00+00:00,2026-12-27T19:30:00+03:00,14,Manchester United,63,Nottingham Forest,FT,SportMonks V3
+19722041,28083,Premier League,England,2026-12-27T19:00:00+00:00,2026-12-27T22:00:00+03:00,51,Crystal Palace,19,Arsenal,FT,SportMonks V3
 19722024,28083,Premier League,England,2026-12-29T19:30:00+00:00,2026-12-29T22:30:00+03:00,6,Tottenham Hotspur,78,Brighton & Hove Albion,NS,SportMonks V3
 19722028,28083,Premier League,England,2026-12-29T19:30:00+00:00,2026-12-29T22:30:00+03:00,22,Hull City,71,Leeds United,NS,SportMonks V3
 19722030,28083,Premier League,England,2026-12-29T20:15:00+00:00,2026-12-29T23:15:00+03:00,13,Everton,9,Manchester City,NS,SportMonks V3
