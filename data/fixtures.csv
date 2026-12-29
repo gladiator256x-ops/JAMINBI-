@@ -1,16 +1,4 @@
 fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_id,home_team,away_team_id,away_team,status,source
-19722043,28083,Premier League,England,2026-12-26T12:30:00+00:00,2026-12-26T15:30:00+03:00,15,Aston Villa,71,Leeds United,FT,SportMonks V3
-19722034,28083,Premier League,England,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,6,Tottenham Hotspur,52,AFC Bournemouth,FT,SportMonks V3
-19722037,28083,Premier League,England,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,116,Ipswich Town,236,Brentford,FT,SportMonks V3
-19722039,28083,Premier League,England,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,11,Fulham,78,Brighton & Hove Albion,FT,SportMonks V3
-19722040,28083,Premier League,England,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,13,Everton,3,Sunderland,FT,SportMonks V3
-19722704,28275,Premiership,Scotland,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,734,St. Johnstone,273,Aberdeen,FT,SportMonks V3
-19722707,28275,Premiership,Scotland,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,770,Falkirk,282,Dundee United,FT,SportMonks V3
-19722708,28275,Premiership,Scotland,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,284,Dundee,496,St. Mirren,FT,SportMonks V3
-19722709,28275,Premiership,Scotland,2026-12-26T15:00:00+00:00,2026-12-26T18:00:00+03:00,53,Celtic,309,Motherwell,FT,SportMonks V3
-19722038,28083,Premier League,England,2026-12-26T17:30:00+00:00,2026-12-26T20:30:00+03:00,22,Hull City,8,Liverpool,FT,SportMonks V3
-19722705,28275,Premiership,Scotland,2026-12-26T17:45:00+00:00,2026-12-26T20:45:00+03:00,180,Kilmarnock,62,Rangers,FT,SportMonks V3
-19722035,28083,Premier League,England,2026-12-26T20:00:00+00:00,2026-12-26T23:00:00+03:00,20,Newcastle United,9,Manchester City,FT,SportMonks V3
 19722706,28275,Premiership,Scotland,2026-12-27T12:00:00+00:00,2026-12-27T15:00:00+03:00,314,Hearts,66,Hibernian,FT,SportMonks V3
 19722042,28083,Premier League,England,2026-12-27T14:00:00+00:00,2026-12-27T17:00:00+03:00,117,Coventry City,18,Chelsea,FT,SportMonks V3
 19722036,28083,Premier League,England,2026-12-27T16:30:00+00:00,2026-12-27T19:30:00+03:00,14,Manchester United,63,Nottingham Forest,FT,SportMonks V3
@@ -72,3 +60,8 @@ fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_
 19735067,28321,Bundesliga,Germany,2027-01-09T17:30:00+00:00,2027-01-09T20:30:00+03:00,683,Borussia Mönchengladbach,503,FC Bayern München,NS,SportMonks V3
 19735064,28321,Bundesliga,Germany,2027-01-10T14:30:00+00:00,2027-01-10T17:30:00+03:00,82,Werder Bremen,1079,FC Union Berlin,NS,SportMonks V3
 19735066,28321,Bundesliga,Germany,2027-01-10T16:30:00+00:00,2027-01-10T19:30:00+03:00,2708,Hamburger SV,3321,Bayer 04 Leverkusen,NS,SportMonks V3
+19735061,28321,Bundesliga,Germany,2027-01-12T17:30:00+00:00,2027-01-12T20:30:00+03:00,277,RB Leipzig,3319,VfB Stuttgart,NS,SportMonks V3
+19735056,28321,Bundesliga,Germany,2027-01-12T19:30:00+00:00,2027-01-12T22:30:00+03:00,3320,FC Köln,68,Borussia Dortmund,NS,SportMonks V3
+19735058,28321,Bundesliga,Germany,2027-01-12T19:30:00+00:00,2027-01-12T22:30:00+03:00,794,FSV Mainz 05,2726,TSG Hoffenheim,NS,SportMonks V3
+19735059,28321,Bundesliga,Germany,2027-01-12T19:30:00+00:00,2027-01-12T22:30:00+03:00,90,FC Augsburg,683,Borussia Mönchengladbach,NS,SportMonks V3
+19722757,28275,Premiership,Scotland,2027-01-12T19:45:00+00:00,2027-01-12T22:45:00+03:00,282,Dundee United,314,Hearts,NS,SportMonks V3
