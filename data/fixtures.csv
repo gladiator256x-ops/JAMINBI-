@@ -1,11 +1,7 @@
 fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_id,home_team,away_team_id,away_team,status,source
-19722706,28275,Premiership,Scotland,2026-12-27T12:00:00+00:00,2026-12-27T15:00:00+03:00,314,Hearts,66,Hibernian,FT,SportMonks V3
-19722042,28083,Premier League,England,2026-12-27T14:00:00+00:00,2026-12-27T17:00:00+03:00,117,Coventry City,18,Chelsea,FT,SportMonks V3
-19722036,28083,Premier League,England,2026-12-27T16:30:00+00:00,2026-12-27T19:30:00+03:00,14,Manchester United,63,Nottingham Forest,FT,SportMonks V3
-19722041,28083,Premier League,England,2026-12-27T19:00:00+00:00,2026-12-27T22:00:00+03:00,51,Crystal Palace,19,Arsenal,FT,SportMonks V3
-19722024,28083,Premier League,England,2026-12-29T19:30:00+00:00,2026-12-29T22:30:00+03:00,6,Tottenham Hotspur,78,Brighton & Hove Albion,NS,SportMonks V3
-19722028,28083,Premier League,England,2026-12-29T19:30:00+00:00,2026-12-29T22:30:00+03:00,22,Hull City,71,Leeds United,NS,SportMonks V3
-19722030,28083,Premier League,England,2026-12-29T20:15:00+00:00,2026-12-29T23:15:00+03:00,13,Everton,9,Manchester City,NS,SportMonks V3
+19722024,28083,Premier League,England,2026-12-29T19:30:00+00:00,2026-12-29T22:30:00+03:00,6,Tottenham Hotspur,78,Brighton & Hove Albion,FT,SportMonks V3
+19722028,28083,Premier League,England,2026-12-29T19:30:00+00:00,2026-12-29T22:30:00+03:00,22,Hull City,71,Leeds United,FT,SportMonks V3
+19722030,28083,Premier League,England,2026-12-29T20:15:00+00:00,2026-12-29T23:15:00+03:00,13,Everton,9,Manchester City,FT,SportMonks V3
 19722025,28083,Premier League,England,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,20,Newcastle United,63,Nottingham Forest,NS,SportMonks V3
 19722026,28083,Premier League,England,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,14,Manchester United,3,Sunderland,NS,SportMonks V3
 19722029,28083,Premier League,England,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,11,Fulham,19,Arsenal,NS,SportMonks V3
@@ -65,3 +61,9 @@ fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_
 19735058,28321,Bundesliga,Germany,2027-01-12T19:30:00+00:00,2027-01-12T22:30:00+03:00,794,FSV Mainz 05,2726,TSG Hoffenheim,NS,SportMonks V3
 19735059,28321,Bundesliga,Germany,2027-01-12T19:30:00+00:00,2027-01-12T22:30:00+03:00,90,FC Augsburg,683,Borussia Mönchengladbach,NS,SportMonks V3
 19722757,28275,Premiership,Scotland,2027-01-12T19:45:00+00:00,2027-01-12T22:45:00+03:00,282,Dundee United,314,Hearts,NS,SportMonks V3
+19735054,28321,Bundesliga,Germany,2027-01-13T17:30:00+00:00,2027-01-13T20:30:00+03:00,3588,Elversberg,366,Eintracht Frankfurt,NS,SportMonks V3
+19735057,28321,Bundesliga,Germany,2027-01-13T19:30:00+00:00,2027-01-13T22:30:00+03:00,1079,FC Union Berlin,2642,Paderborn,NS,SportMonks V3
+19735060,28321,Bundesliga,Germany,2027-01-13T19:30:00+00:00,2027-01-13T22:30:00+03:00,3543,SC Freiburg,2708,Hamburger SV,NS,SportMonks V3
+19735062,28321,Bundesliga,Germany,2027-01-13T19:30:00+00:00,2027-01-13T22:30:00+03:00,503,FC Bayern München,3321,Bayer 04 Leverkusen,NS,SportMonks V3
+19722721,28275,Premiership,Scotland,2027-01-13T19:45:00+00:00,2027-01-13T22:45:00+03:00,53,Celtic,66,Hibernian,NS,SportMonks V3
+19722716,28275,Premiership,Scotland,2027-01-13T20:00:00+00:00,2027-01-13T23:00:00+03:00,734,St. Johnstone,62,Rangers,NS,SportMonks V3
