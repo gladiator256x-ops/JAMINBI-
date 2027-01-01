@@ -1,7 +1,4 @@
 fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_id,home_team,away_team_id,away_team,status,source
-19722024,28083,Premier League,England,2026-12-29T19:30:00+00:00,2026-12-29T22:30:00+03:00,6,Tottenham Hotspur,78,Brighton & Hove Albion,FT,SportMonks V3
-19722028,28083,Premier League,England,2026-12-29T19:30:00+00:00,2026-12-29T22:30:00+03:00,22,Hull City,71,Leeds United,FT,SportMonks V3
-19722030,28083,Premier League,England,2026-12-29T20:15:00+00:00,2026-12-29T23:15:00+03:00,13,Everton,9,Manchester City,FT,SportMonks V3
 19722025,28083,Premier League,England,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,20,Newcastle United,63,Nottingham Forest,FT,SportMonks V3
 19722026,28083,Premier League,England,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,14,Manchester United,3,Sunderland,FT,SportMonks V3
 19722029,28083,Premier League,England,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,11,Fulham,19,Arsenal,FT,SportMonks V3
@@ -68,3 +65,4 @@ fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_
 19722721,28275,Premiership,Scotland,2027-01-13T19:45:00+00:00,2027-01-13T22:45:00+03:00,53,Celtic,66,Hibernian,NS,SportMonks V3
 19722716,28275,Premiership,Scotland,2027-01-13T20:00:00+00:00,2027-01-13T23:00:00+03:00,734,St. Johnstone,62,Rangers,NS,SportMonks V3
 19735055,28321,Bundesliga,Germany,2027-01-14T19:30:00+00:00,2027-01-14T22:30:00+03:00,67,Schalke 04,82,Werder Bremen,NS,SportMonks V3
+19735052,28321,Bundesliga,Germany,2027-01-15T19:30:00+00:00,2027-01-15T22:30:00+03:00,3319,VfB Stuttgart,794,FSV Mainz 05,NS,SportMonks V3
