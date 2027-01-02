@@ -1,18 +1,5 @@
 fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_id,home_team,away_team_id,away_team,status,source
-19722025,28083,Premier League,England,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,20,Newcastle United,63,Nottingham Forest,FT,SportMonks V3
-19722026,28083,Premier League,England,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,14,Manchester United,3,Sunderland,FT,SportMonks V3
-19722029,28083,Premier League,England,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,11,Fulham,19,Arsenal,FT,SportMonks V3
-19722031,28083,Premier League,England,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,51,Crystal Palace,52,AFC Bournemouth,FT,SportMonks V3
-19722032,28083,Premier League,England,2026-12-30T19:30:00+00:00,2026-12-30T22:30:00+03:00,117,Coventry City,236,Brentford,FT,SportMonks V3
-19722698,28275,Premiership,Scotland,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,734,St. Johnstone,314,Hearts,FT,SportMonks V3
-19722699,28275,Premiership,Scotland,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,62,Rangers,284,Dundee,FT,SportMonks V3
-19722700,28275,Premiership,Scotland,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,180,Kilmarnock,770,Falkirk,FT,SportMonks V3
-19722701,28275,Premiership,Scotland,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,66,Hibernian,496,St. Mirren,FT,SportMonks V3
-19722702,28275,Premiership,Scotland,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,282,Dundee United,53,Celtic,FT,SportMonks V3
-19722703,28275,Premiership,Scotland,2026-12-30T19:45:00+00:00,2026-12-30T22:45:00+03:00,273,Aberdeen,309,Motherwell,FT,SportMonks V3
-19722027,28083,Premier League,England,2026-12-30T20:15:00+00:00,2026-12-30T23:15:00+03:00,116,Ipswich Town,18,Chelsea,FT,SportMonks V3
-19722033,28083,Premier League,England,2026-12-30T20:15:00+00:00,2026-12-30T23:15:00+03:00,15,Aston Villa,8,Liverpool,FT,SportMonks V3
-19722018,28083,Premier League,England,2027-01-01T20:00:00+00:00,2027-01-01T23:00:00+03:00,71,Leeds United,13,Everton,NS,SportMonks V3
+19722018,28083,Premier League,England,2027-01-01T20:00:00+00:00,2027-01-01T23:00:00+03:00,71,Leeds United,13,Everton,FT,SportMonks V3
 19722020,28083,Premier League,England,2027-01-02T12:30:00+00:00,2027-01-02T15:30:00+03:00,78,Brighton & Hove Albion,14,Manchester United,NS,SportMonks V3
 19722697,28275,Premiership,Scotland,2027-01-02T12:30:00+00:00,2027-01-02T15:30:00+03:00,284,Dundee,282,Dundee United,NS,SportMonks V3
 19722014,28083,Premier League,England,2027-01-02T15:00:00+00:00,2027-01-02T18:00:00+03:00,3,Sunderland,22,Hull City,NS,SportMonks V3
@@ -66,3 +53,16 @@ fixture_id,season_id,competition,competition_country,date,kickoff_eat,home_team_
 19722716,28275,Premiership,Scotland,2027-01-13T20:00:00+00:00,2027-01-13T23:00:00+03:00,734,St. Johnstone,62,Rangers,NS,SportMonks V3
 19735055,28321,Bundesliga,Germany,2027-01-14T19:30:00+00:00,2027-01-14T22:30:00+03:00,67,Schalke 04,82,Werder Bremen,NS,SportMonks V3
 19735052,28321,Bundesliga,Germany,2027-01-15T19:30:00+00:00,2027-01-15T22:30:00+03:00,3319,VfB Stuttgart,794,FSV Mainz 05,NS,SportMonks V3
+19721999,28083,Premier League,England,2027-01-16T12:30:00+00:00,2027-01-16T15:30:00+03:00,117,Coventry City,13,Everton,NS,SportMonks V3
+19735045,28321,Bundesliga,Germany,2027-01-16T14:30:00+00:00,2027-01-16T17:30:00+03:00,2642,Paderborn,3320,FC Köln,NS,SportMonks V3
+19735047,28321,Bundesliga,Germany,2027-01-16T14:30:00+00:00,2027-01-16T17:30:00+03:00,2708,Hamburger SV,90,FC Augsburg,NS,SportMonks V3
+19735048,28321,Bundesliga,Germany,2027-01-16T14:30:00+00:00,2027-01-16T17:30:00+03:00,683,Borussia Mönchengladbach,1079,FC Union Berlin,NS,SportMonks V3
+19735051,28321,Bundesliga,Germany,2027-01-16T14:30:00+00:00,2027-01-16T17:30:00+03:00,2726,TSG Hoffenheim,277,RB Leipzig,NS,SportMonks V3
+19735053,28321,Bundesliga,Germany,2027-01-16T14:30:00+00:00,2027-01-16T17:30:00+03:00,68,Borussia Dortmund,3543,SC Freiburg,NS,SportMonks V3
+19721995,28083,Premier League,England,2027-01-16T15:00:00+00:00,2027-01-16T18:00:00+03:00,20,Newcastle United,11,Fulham,NS,SportMonks V3
+19721996,28083,Premier League,England,2027-01-16T15:00:00+00:00,2027-01-16T18:00:00+03:00,9,Manchester City,63,Nottingham Forest,NS,SportMonks V3
+19721997,28083,Premier League,England,2027-01-16T15:00:00+00:00,2027-01-16T18:00:00+03:00,8,Liverpool,51,Crystal Palace,NS,SportMonks V3
+19721998,28083,Premier League,England,2027-01-16T15:00:00+00:00,2027-01-16T18:00:00+03:00,22,Hull City,19,Arsenal,NS,SportMonks V3
+19722000,28083,Premier League,England,2027-01-16T15:00:00+00:00,2027-01-16T18:00:00+03:00,18,Chelsea,3,Sunderland,NS,SportMonks V3
+19722002,28083,Premier League,England,2027-01-16T17:30:00+00:00,2027-01-16T20:30:00+03:00,15,Aston Villa,14,Manchester United,NS,SportMonks V3
+19735049,28321,Bundesliga,Germany,2027-01-16T17:30:00+00:00,2027-01-16T20:30:00+03:00,366,Eintracht Frankfurt,503,FC Bayern München,NS,SportMonks V3
